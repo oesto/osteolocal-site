@@ -5,16 +5,16 @@ import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import Button from '../components/Button.astro';
 import { BRAND_NAME, TRIAL_DAYS, typo, CTA_TRIAL_LABEL } from '../content/site';
-import { FAQ, FAQ_GROUPS } from '../content/faq';
+import { FAQ_ALL, FAQ_GROUPS } from '../content/faq';
 import { faqPage } from '../content/schema';
 
-const groups = FAQ_GROUPS.map((g) => ({ name: g, items: FAQ.filter((f) => f.group === g) })).filter((g) => g.items.length);
+const groups = FAQ_GROUPS.map((g) => ({ name: g, items: FAQ_ALL.filter((f) => f.group === g) })).filter((g) => g.items.length);
 ---
 
 <Layout
   title={`Questions fréquentes — ${BRAND_NAME}`}
   description={typo(
-    `Tarif et abonnement, accès, données, fonctionnalités, migration : les réponses aux questions que se posent les ostéopathes avant d’adopter ${BRAND_NAME}.`,
+    `Tarif et abonnement, accès, fonctionnalités, migration : les réponses aux questions que se posent les ostéopathes avant d’adopter ${BRAND_NAME}.`,
   )}
   path="/faq/"
   schema={[faqPage]}

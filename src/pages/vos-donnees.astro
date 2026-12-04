@@ -3,23 +3,24 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
-import { BRAND_NAME, typo, CTA_TRIAL_LABEL, SHOW_UNVERIFIED_CLAIMS, SECURITY_TITLE } from '../content/site';
+import { BRAND_NAME, typo, CTA_TRIAL_LABEL, SHOW_UNVERIFIED_CLAIMS } from '../content/site';
 ---
 
 <Layout
   title={`Vos données — ${BRAND_NAME}`}
-  description={typo(`${BRAND_NAME} est un logiciel en ligne : données hébergées de façon sécurisée, et qui restent les vôtres.`)}
+  description={typo(`Ce que vous renseignez dans ${BRAND_NAME} : patients, séances et factures.`)}
   path="/vos-donnees/"
 >
-  <PageHero title={SECURITY_TITLE} lead={`Ce qu’il faut savoir sur vos données dans ${BRAND_NAME}, sans jargon.`} />
+  <PageHero title={`Ce que vous renseignez dans ${BRAND_NAME}.`} lead="Patients, séances, factures : ce que contient le logiciel, sans jargon." />
 
   <Section tone="alt">
     <div class="prose">
-      <h2 id="stockage">Où sont vos données</h2>
-      <p>
-        {BRAND_NAME} est un logiciel en ligne, accessible depuis votre navigateur. Patients, séances, factures et documents
-        sont hébergés de façon sécurisée.
-      </p>
+      <h2 id="contenu">Ce que contient le logiciel</h2>
+      <ul>
+        <li>Les dossiers de vos patients : historique, traitements, allergies, antécédents.</li>
+        <li>Vos rendez-vous et vos séances.</li>
+        <li>Vos factures et les paiements.</li>
+      </ul>
 
       <h2 id="echanges">Les échanges avec d’autres services</h2>
       <ul>
@@ -27,7 +28,7 @@ import { BRAND_NAME, typo, CTA_TRIAL_LABEL, SHOW_UNVERIFIED_CLAIMS, SECURITY_TIT
         <li>Les rendez-vous Doctolib, si vous utilisez l’extension Chrome. Rien n’est écrit dans Doctolib.</li>
       </ul>
 
-      <h2 id="tracabilite">Traçabilité</h2>
+      <h2 id="factures">Factures et affichage</h2>
       <p>
         {BRAND_NAME} trace les suppressions et les modifications de factures. Une facture émise ne se modifie plus : on la
         corrige par un avoir. Le mode anonyme masque les noms des patients à l’écran, pour une démonstration ou une
@@ -40,8 +41,6 @@ import { BRAND_NAME, typo, CTA_TRIAL_LABEL, SHOW_UNVERIFIED_CLAIMS, SECURITY_TIT
           <p>Vous pouvez exporter vos données.</p>
         </Fragment>
       )}
-
-      <p class="caption">Information générale, pas un conseil juridique.</p>
     </div>
   </Section>
 

@@ -84,9 +84,9 @@ const chapters: Chapter[] = [
   },
   {
     id: 'documents',
-    title: 'Documents et courriers',
+    title: SHOW_UNVERIFIED_CLAIMS ? 'Documents et courriers' : 'Courriers et recherche',
     items: [
-      around('Documents').text,
+      ...(SHOW_UNVERIFIED_CLAIMS ? [around('Documents').text] : []),
       around('Courriers').text,
       around('Recherche et raccourcis').text,
     ].map((t) => ({ text: t })),
@@ -111,7 +111,7 @@ const chapters: Chapter[] = [
 <Layout
   title={`Fonctionnalités — ${BRAND_NAME}`}
   description={typo(
-    `Agenda, dossier patient, séance, facturation, statistiques, documents et Doctolib : tout ce que ${BRAND_NAME} fait pour le cabinet d’un ostéopathe.`,
+    `Agenda, dossier patient, séance, facturation, statistiques, courriers et Doctolib : tout ce que ${BRAND_NAME} fait pour le cabinet d’un ostéopathe.`,
   )}
   path="/fonctionnalites/"
   schema={[softwareApplication]}

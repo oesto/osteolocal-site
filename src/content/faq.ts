@@ -17,12 +17,9 @@ export interface FaqItem {
   group: 'Tarif et abonnement' | 'Données' | 'Accès' | 'Fonctionnalités' | 'Migration';
 }
 
+const DOCTOLIB_PRICE_QUESTION = `Comment le prix de ${BRAND_NAME} se situe-t-il par rapport à Doctolib ?`;
+
 const items: FaqItem[] = [
-  {
-    group: 'Données',
-    q: 'Où sont stockées mes données ?',
-    a: `${BRAND_NAME} est un logiciel en ligne : vos données sont hébergées de façon sécurisée, et elles restent les vôtres.`,
-  },
   {
     group: 'Accès',
     q: `Comment accéder à ${BRAND_NAME} ?`,
@@ -45,13 +42,13 @@ const items: FaqItem[] = [
   },
   {
     group: 'Tarif et abonnement',
-    q: `Comment le prix de ${BRAND_NAME} se situe-t-il par rapport à Doctolib ?`,
+    q: DOCTOLIB_PRICE_QUESTION,
     a: DOCTOLIB_COMPARISON,
   },
   {
     group: 'Migration',
-    q: 'Comment récupérer les données de mon ancien logiciel ?',
-    a: `Exportez vos patients et vos rendez-vous en CSV depuis votre logiciel actuel, puis importez-les dans ${BRAND_NAME}. L’export de Perfactive est reconnu directement.`,
+    q: 'Comment reprendre les données de mon ancien logiciel ?',
+    a: `Importez dans ${BRAND_NAME} un fichier CSV de vos patients et de vos rendez-vous, issu de votre logiciel actuel. Le format de Perfactive est reconnu directement.`,
   },
   {
     group: 'Fonctionnalités',
@@ -67,13 +64,18 @@ const items: FaqItem[] = [
         },
       ]
     : []),
-  {
-    group: 'Données',
-    q: 'Et le RGPD ?',
-    a: 'Vos données restent les vôtres et sont hébergées de façon sécurisée. Les suppressions et les modifications de factures sont tracées. Information générale, pas un conseil juridique.',
-  },
 ];
 
-export const FAQ: FaqItem[] = items.map((i) => ({ ...i, q: typo(i.q), a: typo(i.a) }));
+/** Toutes les questions : page /faq/. */
+export const FAQ_ALL: FaqItem[] = items.map((i) => ({ ...i, q: typo(i.q), a: typo(i.a) }));
+
+/**
+ * Questions de l'accueil : sans comparaison de prix. Les questions non vérifiées (export…) sont
+ * déjà absentes de la source tant que SHOW_UNVERIFIED_CLAIMS est faux.
+ */
+export const FAQ_HOME: FaqItem[] = FAQ_ALL.filter((f) => f.q !== typo(DOCTOLIB_PRICE_QUESTION));
+
+/** @deprecated Utiliser FAQ_HOME ou FAQ_ALL. */
+export const FAQ = FAQ_ALL;
 
 export const FAQ_GROUPS = ['Tarif et abonnement', 'Accès', 'Données', 'Fonctionnalités', 'Migration'] as const;

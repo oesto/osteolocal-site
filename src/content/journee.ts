@@ -38,15 +38,15 @@ export const DAY_STEPS: DayStep[] = [
     text: 'Un seul formulaire structuré, qui ne perd jamais une saisie, avec minuteur de séance et schéma corporel face et dos pour noter les zones douloureuses. L’historique du patient reste à côté : traitements, allergies, antécédents, événements traumatiques et pathologies codées en CIM-10. Les médicaments viennent de la base publique BDPM, et Medisin vous signale les interactions et les allergies. En fin de séance, la facture et le patient suivant sont à un clic.',
     facts: ['Saisie sans perte', 'Médicaments BDPM et codes CIM-10', 'Alertes d’interactions et d’allergies'],
     image: dossier,
-    alt: 'Illustration schématique de un dossier patient dans Medisin.',
+    alt: 'Illustration schématique d’un dossier patient dans Medisin.',
     caption: 'Le dossier d’un patient. Illustration schématique.',
   },
   {
     id: 'facturer',
     n: '3',
     verb: 'Facturer',
-    title: 'Une facture par séance, juste et en règle.',
-    text: 'La facture part de la séance. Paiement en plusieurs fois ou partiel, numérotation continue, PDF, impression ou envoi par e-mail depuis votre propre adresse. Une facture émise ne se modifie plus : on la corrige par un avoir, comme le veut la règle.',
+    title: 'Une facture par séance.',
+    text: 'La facture part de la séance. Paiement en plusieurs fois ou partiel, numérotation continue, PDF, impression ou envoi par e-mail depuis votre propre adresse. Une facture émise ne se modifie plus : on la corrige par un avoir.',
     facts: ['PDF, impression, e-mail', 'Paiements partiels ou fractionnés', 'Avoirs et numérotation sans trou'],
     image: factures,
     alt: 'Illustration schématique de la liste des factures dans Medisin.',
@@ -61,7 +61,7 @@ export const DAY_STEPS: DayStep[] = [
       (SHOW_UNVERIFIED_CLAIMS ? ' Chaque vue s’exporte en CSV, Excel ou PDF.' : ''),
     facts: ['Prévision à trois mois', 'Annulations et rendez-vous non honorés', 'Tableau de bord personnalisable'],
     image: statistiques,
-    alt: 'Illustration schématique de les statistiques du cabinet dans Medisin.',
+    alt: 'Illustration schématique des statistiques du cabinet dans Medisin.',
     caption: 'Statistiques du cabinet. Illustration schématique.',
   },
 ].map((s) => ({ ...s, text: typo(s.text), title: typo(s.title), facts: s.facts.map(typo), caption: typo(s.caption) }));
@@ -69,6 +69,8 @@ export const DAY_STEPS: DayStep[] = [
 export interface Capability {
   title: string;
   text: string;
+  /** Masquée tant que SHOW_UNVERIFIED_CLAIMS est faux. */
+  unverified?: boolean;
 }
 
 /** Brief §6.6 : « Et tout ce qui entoure la séance ». */
@@ -77,13 +79,14 @@ export const AROUND: Capability[] = [
     title: 'Vos rendez-vous Doctolib',
     text: 'Grâce à une extension Chrome, les rendez-vous de votre compte Doctolib apparaissent dans votre agenda. Les patients reconnus sont rattachés, les autres vous sont proposés pour vérification. Rien n’est jamais écrit dans Doctolib.',
   },
-  // Application mobile : masquée tant que SHOW_UNVERIFIED_CLAIMS est faux.
+  // `unverified` : entrée masquée tant que SHOW_UNVERIFIED_CLAIMS est faux.
   {
     unverified: true,
     title: 'Votre téléphone',
     text: 'L’agenda, les patients et les séances vous suivent sur téléphone.',
   },
   {
+    unverified: true,
     title: 'Documents',
     text: 'Courriers reçus, résultats, radios : rangés dans le dossier du patient, par dossiers, catégories et étiquettes, avec recherche dans le texte.',
   },
@@ -108,6 +111,7 @@ export const AROUND: Capability[] = [
     text: 'Masque les noms des patients à l’écran, pour une démonstration ou une formation.',
   },
   {
+    unverified: true,
     title: 'Français et anglais',
     text: 'L’interface complète existe dans les deux langues, avec un correcteur orthographique français.',
   },

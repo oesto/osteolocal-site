@@ -6,10 +6,10 @@ import PricingCard from '../components/PricingCard.astro';
 import Faq from '../components/Faq.astro';
 import Button from '../components/Button.astro';
 import { BRAND_NAME, TRIAL_DAYS, typo, CTA_TRIAL_LABEL, PRICE_MONTHLY_HT, PRICE_YEARLY_HT, EXTRA_PRACTITIONER_MONTHLY_HT, CTA_NOTE, euros } from '../content/site';
-import { FAQ } from '../content/faq';
+import { FAQ_ALL } from '../content/faq';
 import { softwareApplication } from '../content/schema';
 
-const faq = FAQ.filter((f) => f.group === 'Tarif et abonnement');
+const faq = FAQ_ALL.filter((f) => f.group === 'Tarif et abonnement');
 const monthly = `${euros(PRICE_MONTHLY_HT)} HT par mois`;
 const yearly = `${euros(PRICE_YEARLY_HT)} HT par an`;
 const extra = `${euros(EXTRA_PRACTITIONER_MONTHLY_HT)} HT par mois par praticien supplémentaire`;
