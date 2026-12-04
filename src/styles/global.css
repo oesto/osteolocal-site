@@ -1,17 +1,21 @@
-/* Polices auto-hébergées (woff2 latin). Space Grotesk et Inter sont préchargées ; Space Mono ne sert qu'aux chiffres. */
+/* Polices auto-hébergées (woff2 latin).
+   Space Grotesk et Inter : préchargées + font-display: optional. Si le fichier n'est pas là au premier rendu,
+   la page garde la police de repli (calée en métriques) au lieu de se re-mettre en page : pas de décalage,
+   pas de second calcul de mise en page. Le fichier reste mis en cache pour les pages suivantes.
+   Space Mono ne sert qu'aux chiffres : swap. */
 @font-face {
   font-family: 'Space Grotesk';
   src: url('/fonts/space-grotesk-latin-wght.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/inter-latin-wght.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: 'Space Mono';
