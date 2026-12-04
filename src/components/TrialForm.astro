@@ -58,7 +58,7 @@ const endpoint: string | undefined = import.meta.env.PUBLIC_TRIAL_ENDPOINT || un
         <p class="trial__error" id={`${id}-error`} role="status" aria-live="polite" data-trial-error />
         <p class="caption trial__note" id={`${id}-note`}>
           {typo(CTA_NOTE)} Nous vous envoyons le lien d’accès, puis quelques conseils de prise en main. Désinscription en un clic.
-          Voir notre <a href="/confidentialite">politique de confidentialité</a>.
+          Voir notre <a href="/confidentialite/">politique de confidentialité</a>.
         </p>
       </form>
       <div class="trial__done" role="status" aria-live="polite" hidden data-trial-done tabindex="-1">
@@ -75,7 +75,7 @@ const endpoint: string | undefined = import.meta.env.PUBLIC_TRIAL_ENDPOINT || un
       </Button>
       <p class="caption trial__note">
         {typo(CTA_NOTE)} L’essai se demande par e-mail à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Aucune adresse n’est
-        collectée sur ce site. Voir notre <a href="/confidentialite">politique de confidentialité</a>.
+        collectée sur ce site. Voir notre <a href="/confidentialite/">politique de confidentialité</a>.
       </p>
     </div>
   )

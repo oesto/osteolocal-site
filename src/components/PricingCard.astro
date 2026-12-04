@@ -1,7 +1,6 @@
 ---
 import Button from './Button.astro';
 import {
-  TRIAL_DAYS,
   PRICE_MONTHLY_HT,
   PRICE_YEARLY_HT,
   EXTRA_PRACTITIONER_MONTHLY_HT,
@@ -13,8 +12,10 @@ import {
 
 interface Props {
   headingId?: string;
+  /** Niveau du titre de la carte, adapté au contexte de la page (h2 après le h1, h3 sous un h2). */
+  headingLevel?: 2 | 3;
 }
-const { headingId = 'prix-titre' } = Astro.props;
+const { headingId = 'prix-titre', headingLevel = 3 } = Astro.props;
 
 const included = [
   'Agenda, dossier patient, séance et facturation',
@@ -38,7 +39,13 @@ const plans = [
 ---
 
 <article class="price" aria-labelledby={headingId}>
-  <h3 class="visually-hidden" id={headingId}>Abonnement Medisin</h3>
+  {
+    headingLevel === 2 ? (
+      <h2 class="visually-hidden" id={headingId}>Abonnement Medisin</h2>
+    ) : (
+      <h3 class="visually-hidden" id={headingId}>Abonnement Medisin</h3>
+    )
+  }
   <div class="price__plans">
     {
       plans.map((p) => (
