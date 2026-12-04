@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import CapabilityList from '../components/CapabilityList.astro';
+import { BRAND_NAME, typo, CTA_TRIAL_LABEL, PAIN_POINTS, SHOW_UNVERIFIED_CLAIMS } from '../content/site';
+---
+
+<Layout
+  title={`À propos — ${BRAND_NAME}`}
+  description={typo(`Pourquoi ${BRAND_NAME} existe : un logiciel en ligne écrit par un ostéopathe pour son propre cabinet.`)}
+  path="/a-propos/"
+>
+  <PageHero title="Écrit par un ostéopathe, pour son propre cabinet." />
+
+  <Section tone="alt">
+    <div class="prose">
+      <h2>La promesse</h2>
+      <p>
+        {BRAND_NAME} réunit l’agenda, le dossier patient et la facturation dans un seul logiciel en ligne, accessible
+        depuis votre navigateur. Vos données restent les vôtres.
+      </p>
+      <p>Le prix est affiché, sans démonstration à demander : support et modules inclus, aucun module caché.</p>
+      <p>Une question ? <a href="/contact/">Écrivez-nous</a>.</p>
+    </div>
+  </Section>
+
+  <Section labelledby="irritants-titre">
+    <div class="section-head"><h2 id="irritants-titre">Les irritants que nous voulons supprimer.</h2></div>
+    <CapabilityList items={PAIN_POINTS.filter((p) => SHOW_UNVERIFIED_CLAIMS || !/sauvegarde/i.test(p.title)).map((p) => ({ title: typo(p.title), text: typo(p.text) }))} />
+  </Section>
+
+  <Section>
+    <div class="end">
+      <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
+    </div>
+  </Section>
+</Layout>

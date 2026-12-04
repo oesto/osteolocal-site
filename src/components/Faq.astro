@@ -1,0 +1,92 @@
+---
+import type { FaqItem } from '../content/faq';
+interface Props {
+  items: FaqItem[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((i) => (
+      <details class="faq__item">
+        <summary>
+          <h3>{i.q}</h3>
+          <span class="faq__sign" aria-hidden="true" />
+        </summary>
+        <div class="faq__body">
+          <p>{i.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    max-width: var(--container-text);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .faq__item {
+    border-top: 1px solid var(--color-line);
+    interpolate-size: allow-keywords;
+  }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item summary h3 {
+    font-size: var(--type-h4);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .faq__sign {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--color-ink-900);
+    transition: transform var(--dur-quick) var(--ease-out);
+  }
+  .faq__sign::before,
+  .faq__sign::after {
+    content: '';
+    position: absolute;
+    inset: 50% 2px auto;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+  .faq__sign::after {
+    transform: rotate(90deg);
+  }
+  .faq__item[open] .faq__sign {
+    transform: rotate(45deg);
+  }
+  .faq__body {
+    padding-bottom: var(--space-5);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      .faq__item::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size var(--dur-quick) var(--ease-out),
+          content-visibility var(--dur-quick) allow-discrete;
+      }
+      .faq__item[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+</style>

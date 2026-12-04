@@ -1,0 +1,290 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { NAV, CTA, BRAND_NAME } from '../content/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href;
+---
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a href="/" class="site-header__logo" aria-label={`${BRAND_NAME}, accueil`}><Logo /></a>
+
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul>
+        {
+          NAV.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <Button href={CTA.href} size="compact" class="site-header__cta">{CTA.label}</Button>
+      <button type="button" class="menu-btn" id="menu-open" aria-haspopup="dialog" hidden>
+        <span class="menu-btn__label">Menu</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"
+          ><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg
+        >
+      </button>
+    </div>
+  </div>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu__bar container">
+      <a href="/" class="site-header__logo" aria-label={`${BRAND_NAME}, accueil`}><Logo /></a>
+      <button type="button" class="menu-btn" id="menu-close">
+        <span>Fermer</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"
+          ><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg
+        >
+      </button>
+    </div>
+    <nav class="menu__nav container" aria-label="Menu principal">
+      <ul>
+        {
+          NAV.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={CTA.href} block>{CTA.label}</Button>
+    </nav>
+  </dialog>
+</header>
+
+<script>
+  const dialog = document.getElementById('menu') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('menu-open') as HTMLButtonElement | null;
+  const closeBtn = document.getElementById('menu-close');
+  if (dialog && openBtn && typeof dialog.showModal === 'function') {
+    openBtn.hidden = false;
+    document.documentElement.classList.add('has-menu');
+    openBtn.addEventListener('click', () => {
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    });
+    const close = () => dialog.close();
+    closeBtn?.addEventListener('click', close);
+    // Un lien d'ancre dans le menu ferme le panneau ; Échap est géré nativement.
+    dialog.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) close();
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      openBtn.focus();
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: rgb(255 255 255 / 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    view-transition-name: site-header;
+  }
+  /* Filet bas : apparaît après 8 px de défilement (CSS natif, sans JS). */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 1px;
+    background: var(--color-line);
+    opacity: 0;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header::after {
+        animation: header-line linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 24px;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header::after {
+      opacity: 1;
+    }
+  }
+  @keyframes header-line {
+    to {
+      opacity: 1;
+    }
+  }
+  .site-header__bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+  .site-header__logo {
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    view-transition-name: site-logo;
+  }
+  .site-nav {
+    display: none;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-6);
+    list-style: none;
+  }
+  .site-nav a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-weight: 500;
+    font-size: var(--type-small);
+    color: var(--color-ink-700);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav a:hover {
+    color: var(--color-ink-900);
+  }
+  .site-nav a[aria-current='page'] {
+    color: var(--color-ink-900);
+    border-bottom-color: var(--color-evergreen-500);
+  }
+  @media (max-width: 639px) {
+    .site-header__actions :global(.site-header__cta) {
+      display: none;
+    }
+  }
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-ink-900);
+    font: inherit;
+    font-weight: 500;
+    font-size: var(--type-small);
+    cursor: pointer;
+  }
+  .menu-btn:hover {
+    background: var(--color-sand-50);
+  }
+  /* Très petits écrans : l'icône seule, le libellé reste lu par les lecteurs d'écran. */
+  @media (max-width: 399px) {
+    #menu-open .menu-btn__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    #menu-open {
+      padding: 0;
+      justify-content: center;
+    }
+  }
+  .menu-btn[hidden] {
+    display: none;
+  }
+
+  /* Sans JS (pas de menu repliable), la navigation reste accessible en ligne sous 900 px. */
+  @media (max-width: 899px) {
+    :global(html:not(.has-menu)) .site-nav {
+      display: block;
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: var(--header-h);
+      background: #fff;
+      border-bottom: 1px solid var(--color-line);
+      padding: var(--space-2) var(--margin-x);
+    }
+    :global(html:not(.has-menu)) .site-nav ul {
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+  }
+  @media (min-width: 900px) {
+    .site-nav {
+      display: block;
+    }
+    .menu-btn {
+      display: none !important;
+    }
+  }
+
+  /* Panneau plein écran */
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink-700);
+  }
+  .menu::backdrop {
+    background: rgb(0 36 31 / 0.4);
+  }
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .menu__bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+  }
+  .menu__nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .menu__nav ul {
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .menu__nav ul a {
+    display: block;
+    padding-block: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--type-h3);
+    letter-spacing: -0.015em;
+    color: var(--color-ink-900);
+    text-decoration: none;
+  }
+  .menu__nav ul a[aria-current='page'] {
+    color: var(--color-evergreen-500);
+  }
+</style>

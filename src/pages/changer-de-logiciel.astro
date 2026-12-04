@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { BRAND_NAME, typo, CTA_TRIAL_LABEL } from '../content/site';
+
+const steps = [
+  { t: 'Exportez', d: 'Exportez vos patients (et vos rendez-vous) en CSV depuis votre logiciel actuel.' },
+  { t: 'Importez', d: `Importez le fichier dans ${BRAND_NAME}.` },
+  { t: 'Vérifiez', d: 'Repérez les éventuels doublons et fusionnez-les sans rien perdre, puis commencez votre journée.' },
+];
+---
+
+<Layout
+  title={`Changer de logiciel — ${BRAND_NAME}`}
+  description={typo(
+    `Importez vos patients et vos rendez-vous dans ${BRAND_NAME} depuis un fichier CSV, y compris l’export de Perfactive.`,
+  )}
+  path="/changer-de-logiciel/"
+>
+  <PageHero
+    title="Vous avez déjà un logiciel ? Vos patients vous suivent."
+    lead={`${BRAND_NAME} importe vos patients et vos rendez-vous depuis un fichier CSV, y compris l’export de Perfactive.`}
+  />
+
+  <Section tone="alt" labelledby="formats-titre">
+    <div class="section-head"><h2 id="formats-titre">Les formats reconnus</h2></div>
+    <ul class="formats">
+      <li><h3>CSV de patients</h3><p>Dont l’export de Perfactive, reconnu directement.</p></li>
+      <li><h3>CSV de rendez-vous</h3><p>Pour retrouver votre agenda en arrivant.</p></li>
+      <li><h3>Fichier JSON</h3><p>Pris en charge à l’import.</p></li>
+    </ul>
+  </Section>
+
+  <Section labelledby="etapes-titre">
+    <div class="section-head"><h2 id="etapes-titre">Trois étapes</h2></div>
+    <ol class="steps">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="figure steps__n" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.t}</h3>
+              <p>{typo(s.d)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="cta">
+      <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
+      <p class="caption">Vous pouvez tester l’import sur votre propre fichier pendant l’essai.</p>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .formats {
+    list-style: none;
+    display: grid;
+    gap: var(--gutter);
+  }
+  @media (min-width: 768px) {
+    .formats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .formats li {
+    background: var(--color-sand-100);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  .formats h3 {
+    font-size: var(--type-h4);
+  }
+  .steps {
+    list-style: none;
+    max-width: var(--container-text);
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-line);
+  }
+  .steps li:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .steps__n {
+    font-weight: 700;
+    color: var(--color-evergreen-700);
+  }
+  .steps h3 {
+    font-size: var(--type-h4);
+    margin-bottom: var(--space-1);
+  }
+  .cta {
+    margin-top: var(--space-7);
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+</style>

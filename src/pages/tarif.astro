@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import PricingCard from '../components/PricingCard.astro';
+import Faq from '../components/Faq.astro';
+import Button from '../components/Button.astro';
+import { BRAND_NAME, TRIAL_DAYS, typo, CTA_TRIAL_LABEL, PRICE_MONTHLY_HT, PRICE_YEARLY_HT, EXTRA_PRACTITIONER_MONTHLY_HT, CTA_NOTE, euros } from '../content/site';
+import { FAQ_ALL } from '../content/faq';
+import { softwareApplication } from '../content/schema';
+
+const faq = FAQ_ALL.filter((f) => f.group === 'Tarif et abonnement');
+const monthly = `${euros(PRICE_MONTHLY_HT)} HT par mois`;
+const yearly = `${euros(PRICE_YEARLY_HT)} HT par an`;
+const extra = `${euros(EXTRA_PRACTITIONER_MONTHLY_HT)} HT par mois par praticien supplémentaire`;
+const timeline = [
+  { when: `Jours 1 à ${TRIAL_DAYS}`, what: 'Essai complet, sans carte bancaire.' },
+  { when: 'Pour continuer', what: `Vous choisissez votre abonnement : ${monthly} ou ${yearly}.` },
+  { when: 'À plusieurs', what: `Comptez ${extra}.` },
+];
+---
+
+<Layout
+  title={`Tarif — ${BRAND_NAME}, ${monthly}`}
+  description={typo(`${monthly} ou ${yearly}, ${extra}. Essai complet de ${TRIAL_DAYS} jours sans carte bancaire.`)}
+  path="/tarif/"
+  schema={[softwareApplication]}
+>
+  <PageHero title={typo(`${monthly}.`)} lead={typo(`Ou ${yearly}. Prix affiché sans démonstration à demander, support et modules inclus, aucun module caché.`)} />
+
+  <Section class="tarif-card-section">
+    <div class="tarif-card"><PricingCard headingLevel={2} /></div>
+  </Section>
+
+  <Section labelledby="apres-titre">
+    <div class="section-head">
+      <h2 id="apres-titre">De l’essai à l’abonnement.</h2>
+      <p class="lead">{typo(CTA_NOTE)}</p>
+    </div>
+    <ol class="timeline">
+      {
+        timeline.map((t, i) => (
+          <li>
+            <span class="figure timeline__n" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{t.when}</h3>
+              <p>{typo(t.what)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section tone="alt" labelledby="faq-tarif-titre">
+    <div class="section-head"><h2 id="faq-tarif-titre">Questions sur le tarif et l’abonnement.</h2></div>
+    <Faq items={faq} />
+  </Section>
+
+  <Section labelledby="fin-titre">
+    <div class="end">
+      <h2 id="fin-titre">Essayez-le {TRIAL_DAYS} jours sur votre propre agenda.</h2>
+      <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .tarif-card-section {
+    padding-top: 0;
+  }
+  .tarif-card {
+    max-width: 600px;
+  }
+  .timeline {
+    list-style: none;
+    display: grid;
+    max-width: var(--container-text);
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-line);
+  }
+  .timeline li:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .timeline__n {
+    font-weight: 700;
+    color: var(--color-evergreen-700);
+  }
+  .timeline h3 {
+    font-size: var(--type-h4);
+    margin-bottom: var(--space-2);
+  }
+  .end {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  /** Sur bande evergreen : fond surface sombre et filet. */
+  onBand?: boolean;
+}
+const { title, onBand = false } = Astro.props;
+---
+
+<article class:list={['proof', onBand && 'proof--band']}>
+  <h3>{title}</h3>
+  <p><slot /></p>
+</article>
+
+<style>
+  .proof {
+    background: var(--color-sand-100);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+  @media (min-width: 768px) {
+    .proof {
+      padding: var(--space-6);
+    }
+  }
+  .proof h3 {
+    font-size: var(--type-h4);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .proof--band {
+    background: var(--color-evergreen-800);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .proof--band p {
+    color: var(--color-evergreen-100);
+  }
+</style>

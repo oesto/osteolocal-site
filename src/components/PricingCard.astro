@@ -1,0 +1,144 @@
+---
+import Button from './Button.astro';
+import {
+  PRICE_MONTHLY_HT,
+  PRICE_YEARLY_HT,
+  EXTRA_PRACTITIONER_MONTHLY_HT,
+  CTA_TRIAL_LABEL,
+  CTA_NOTE,
+  SHOW_UNVERIFIED_CLAIMS,
+  typo,
+} from '../content/site';
+
+interface Props {
+  headingId?: string;
+  /** Niveau du titre de la carte, adapté au contexte de la page (h2 après le h1, h3 sous un h2). */
+  headingLevel?: 2 | 3;
+}
+const { headingId = 'prix-titre', headingLevel = 3 } = Astro.props;
+
+const included = [
+  'Agenda, dossier patient, séance et facturation',
+  'Statistiques, documents et courriers',
+  'Accessible depuis un navigateur, où que vous soyez',
+  'Support par e-mail, en français, et modules inclus : aucun supplément caché',
+  ...(SHOW_UNVERIFIED_CLAIMS ? ['Export toujours possible'] : []),
+].map(typo);
+
+const plans = [
+  { id: 'mensuel', name: 'Mensuel', amount: PRICE_MONTHLY_HT, unit: 'mois', note: 'Un paiement chaque mois.' },
+  {
+    id: 'annuel',
+    name: 'Annuel',
+    amount: PRICE_YEARLY_HT,
+    unit: 'an',
+    // 290 € = 10 × 29 € : l'arithmétique donne bien 2 mois sur 12 non facturés.
+    note: `Soit ${PRICE_MONTHLY_HT * 12 - PRICE_YEARLY_HT} € HT de moins que 12 mois au tarif mensuel.`,
+  },
+];
+---
+
+<article class="price" aria-labelledby={headingId}>
+  {
+    headingLevel === 2 ? (
+      <h2 class="visually-hidden" id={headingId}>Abonnement Medisin</h2>
+    ) : (
+      <h3 class="visually-hidden" id={headingId}>Abonnement Medisin</h3>
+    )
+  }
+  <div class="price__plans">
+    {
+      plans.map((p) => (
+        <div class="plan">
+          <p class="plan__name">{p.name}</p>
+          <p class="plan__amount">
+            <span class="figure plan__value">{p.amount}&#8239;€</span>
+            <span class="plan__unit">HT / {p.unit}</span>
+          </p>
+          <p class="caption">{typo(p.note)}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="price__extra">
+    <strong class="figure">+{EXTRA_PRACTITIONER_MONTHLY_HT}&#8239;€</strong> HT par mois par praticien supplémentaire.
+  </p>
+  <ul class="price__list">
+    {included.map((i) => <li>{i}</li>)}
+  </ul>
+  <Button href="/essai/" block>{CTA_TRIAL_LABEL}</Button>
+  <p class="caption">{typo(CTA_NOTE)} Tous les prix sont hors taxes (HT).</p>
+</article>
+
+<style>
+  .price {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas);
+    text-align: left;
+  }
+  @media (min-width: 768px) {
+    .price {
+      padding: var(--space-6);
+    }
+  }
+  .price__plans {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .price__plans {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .plan {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-sand-50);
+  }
+  .plan__name {
+    font-weight: 600;
+    color: var(--color-ink-900);
+  }
+  .plan__amount {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .plan__value {
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-evergreen-700);
+  }
+  .plan__unit {
+    color: var(--color-ink-500);
+    font-weight: 500;
+  }
+  .price__extra {
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--color-line);
+  }
+  .price__extra strong {
+    color: var(--color-evergreen-700);
+  }
+  .price__list {
+    list-style: none;
+    display: grid;
+  }
+  .price__list li {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-line);
+  }
+  .price__list li:first-child {
+    border-top: 0;
+  }
+</style>

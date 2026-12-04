@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import TrialForm from '../components/TrialForm.astro';
+import { BRAND_NAME, TRIAL_DAYS, CTA_TRIAL_LABEL, CTA_NOTE, typo } from '../content/site';
+
+const conditions = [`${TRIAL_DAYS} jours d’essai complet`, 'Sans carte bancaire', 'Depuis votre navigateur'];
+---
+
+<Layout
+  title={`${CTA_TRIAL_LABEL} — ${BRAND_NAME}`}
+  description={typo(`${CTA_NOTE} ${BRAND_NAME}, le logiciel de cabinet en ligne des ostéopathes.`)}
+  path="/essai/"
+>
+  <PageHero title={`Essayez ${BRAND_NAME} ${TRIAL_DAYS} jours sur votre propre agenda.`} lead={typo(CTA_NOTE)}>
+    <ul class="conditions">
+      {conditions.map((c) => <li>{c}</li>)}
+    </ul>
+  </PageHero>
+
+  <Section tone="alt" labelledby="demande-titre">
+    <div class="section-head"><h2 id="demande-titre">Demander votre essai</h2></div>
+    <TrialForm source="page-essai" />
+  </Section>
+
+  <Section labelledby="etapes-titre">
+    <div class="section-head"><h2 id="etapes-titre">Pour commencer</h2></div>
+    <ol class="prose steps">
+      <li>Demandez votre essai : vous recevez un lien d’accès.</li>
+      <li>Ouvrez {BRAND_NAME} dans votre navigateur.</li>
+      <li>Créez votre premier patient et votre premier rendez-vous.</li>
+    </ol>
+  </Section>
+</Layout>
+
+<style>
+  .conditions {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .conditions li {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-xs);
+    background: var(--color-sand-100);
+    color: var(--color-ink-700);
+    font-size: var(--type-caption);
+    font-weight: 500;
+  }
+  .steps {
+    padding-left: 1.25em;
+  }
+</style>

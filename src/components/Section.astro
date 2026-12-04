@@ -1,0 +1,76 @@
+---
+interface Props {
+  tone?: 'canvas' | 'alt' | 'sand' | 'band';
+  id?: string;
+  /** id du titre qui nomme la région (a11y). */
+  labelledby?: string;
+  class?: string;
+}
+const { tone = 'canvas', id, labelledby, class: cls = '' } = Astro.props;
+---
+
+<section id={id} aria-labelledby={labelledby} class:list={['section', `section--${tone}`, cls]}>
+  {
+    tone === 'band' ? (
+      <div class="container">
+        <div class="section__band">
+          <slot />
+        </div>
+      </div>
+    ) : (
+      <div class="container">
+        <slot />
+      </div>
+    )
+  }
+</section>
+
+<style is:global>
+  .section {
+    padding-block: var(--section-y);
+  }
+  .section--alt {
+    background: var(--color-sand-50);
+  }
+  .section--sand {
+    background: var(--color-sand-100);
+  }
+  .section--band {
+    padding-block: 0;
+  }
+  .section__band {
+    background: var(--color-evergreen-700);
+    color: var(--color-evergreen-100);
+    padding: var(--space-8) var(--margin-x);
+    margin-inline: calc(-1 * var(--margin-x));
+  }
+  .section__band h2,
+  .section__band h3,
+  .section__band h4 {
+    color: #fff;
+  }
+  .section__band .lead,
+  .section__band p {
+    color: var(--color-evergreen-100);
+  }
+  .section__band a:not(.btn),
+  .section__band .btn--link {
+    color: var(--color-evergreen-200);
+  }
+  @media (min-width: 900px) {
+    .section--band {
+      padding-block: var(--section-y);
+    }
+    .section__band {
+      margin-inline: 0;
+      border-radius: var(--radius-lg);
+      padding: var(--space-9) var(--space-8);
+    }
+  }
+  /* Titre → chapeau : space-4 ; chapeau → contenu : space-7 */
+  .section-head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+</style>

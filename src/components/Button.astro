@@ -1,0 +1,97 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'link';
+  size?: 'default' | 'compact';
+  /** Sur bande evergreen : bouton principal blanc à texte encre. */
+  onBand?: boolean;
+  block?: boolean;
+  class?: string;
+}
+const { href, variant = 'primary', size = 'default', onBand = false, block = false, class: cls = '' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', `btn--${variant}`, size === 'compact' && 'btn--compact', onBand && 'btn--band', block && 'btn--block', cls]}
+  ><slot /></a
+>
+
+<style is:global>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition:
+      background-color var(--dur-instant) var(--ease-out),
+      transform var(--dur-instant) var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn--compact {
+    min-height: 40px;
+    padding: 0 var(--space-4);
+    font-size: var(--type-small);
+  }
+  .btn--block {
+    width: 100%;
+  }
+  .btn--primary {
+    background: var(--color-ink-900);
+    color: #fff;
+  }
+  .btn--primary:hover {
+    background: var(--color-evergreen-700);
+    text-decoration: none;
+  }
+  .btn--secondary {
+    background: transparent;
+    color: var(--color-ink-900);
+    border-color: var(--color-line-strong);
+  }
+  .btn--secondary:hover {
+    background: var(--color-sand-50);
+    text-decoration: none;
+  }
+  .btn--link {
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--color-evergreen-500);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .btn--link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .btn--band.btn--primary {
+    background: #fff;
+    color: var(--color-ink-900);
+  }
+  .btn--band.btn--primary:hover {
+    background: var(--color-evergreen-100);
+  }
+  .btn--band.btn--secondary {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.3);
+  }
+  .btn--band.btn--secondary:hover {
+    background: var(--color-evergreen-800);
+  }
+  .btn--band:focus-visible {
+    outline-color: #fff;
+  }
+</style>

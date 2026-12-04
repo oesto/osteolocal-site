@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Button from '../components/Button.astro';
+import { BRAND_NAME, TRIAL_DAYS, typo, CTA_TRIAL_LABEL } from '../content/site';
+import { FAQ_ALL, FAQ_GROUPS } from '../content/faq';
+import { faqPage } from '../content/schema';
+
+const groups = FAQ_GROUPS.map((g) => ({ name: g, items: FAQ_ALL.filter((f) => f.group === g) })).filter((g) => g.items.length);
+---
+
+<Layout
+  title={`Questions fréquentes — ${BRAND_NAME}`}
+  description={typo(
+    `Tarif et abonnement, accès, fonctionnalités, migration : les réponses aux questions que se posent les ostéopathes avant d’adopter ${BRAND_NAME}.`,
+  )}
+  path="/faq/"
+  schema={[faqPage]}
+>
+  <PageHero title="Vos questions, sans détour." lead="Les réponses aux questions que vous nous posez le plus souvent." />
+
+  {
+    groups.map((g, i) => (
+      <Section tone={i % 2 === 0 ? 'alt' : 'canvas'} labelledby={`g-${i}`}>
+        <div class="section-head"><h2 id={`g-${i}`}>{g.name}</h2></div>
+        <Faq items={g.items} />
+      </Section>
+    ))
+  }
+
+  <Section labelledby="fin-titre">
+    <div class="end">
+      <h2 id="fin-titre">Une autre question ?</h2>
+      <p class="lead">Écrivez-nous, ou essayez {BRAND_NAME} {TRIAL_DAYS} jours.</p>
+      <div class="end__actions">
+        <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
+        <Button href="/contact/" variant="secondary">Nous contacter</Button>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .end {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .end__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

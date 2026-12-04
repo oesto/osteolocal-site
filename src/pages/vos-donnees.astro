@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { BRAND_NAME, typo, CTA_TRIAL_LABEL, SHOW_UNVERIFIED_CLAIMS } from '../content/site';
+---
+
+<Layout
+  title={`Vos données — ${BRAND_NAME}`}
+  description={typo(`Ce que vous renseignez dans ${BRAND_NAME} : patients, séances et factures.`)}
+  path="/vos-donnees/"
+>
+  <PageHero title={`Ce que vous renseignez dans ${BRAND_NAME}.`} lead="Patients, séances, factures : ce que contient le logiciel, sans jargon." />
+
+  <Section tone="alt">
+    <div class="prose">
+      <h2 id="contenu">Ce que contient le logiciel</h2>
+      <ul>
+        <li>Les dossiers de vos patients : historique, traitements, allergies, antécédents.</li>
+        <li>Vos rendez-vous et vos séances.</li>
+        <li>Vos factures et les paiements.</li>
+      </ul>
+
+      <h2 id="echanges">Les échanges avec d’autres services</h2>
+      <ul>
+        <li>L’envoi d’une facture par e-mail, depuis votre propre adresse.</li>
+        <li>Les rendez-vous Doctolib, si vous utilisez l’extension Chrome. Rien n’est écrit dans Doctolib.</li>
+      </ul>
+
+      <h2 id="factures">Factures et affichage</h2>
+      <p>
+        {BRAND_NAME} trace les suppressions et les modifications de factures. Une facture émise ne se modifie plus : on la
+        corrige par un avoir. Le mode anonyme masque les noms des patients à l’écran, pour une démonstration ou une
+        formation.
+      </p>
+
+      {SHOW_UNVERIFIED_CLAIMS && (
+        <Fragment>
+          <h2 id="export">Exporter vos données</h2>
+          <p>Vous pouvez exporter vos données.</p>
+        </Fragment>
+      )}
+    </div>
+  </Section>
+
+  <Section labelledby="fin-titre">
+    <div class="end">
+      <h2 id="fin-titre">Essayez-le sur votre propre agenda.</h2>
+      <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .end {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+</style>
