@@ -438,7 +438,7 @@ Documentation technique : Astro View Transitions https://docs.astro.build/en/gui
 | 3 | **Le Calcul** (signature) | rendre l'argument économique tangible | registre : colonne « abonnement » mois par mois (curseur ou saisie du montant actuel) contre ligne fixe du prix unique ; total sur 5 et 10 ans ; note de méthode | fond `--color-sand-100`, deux colonnes : à gauche le registre (Space Mono), à droite le réglage et le résultat | registre réduit à 5 ans / 10 ans, réglage au-dessus |
 | 4 | **Une journée au cabinet** | montrer que tout le métier est couvert, dans l'ordre réel d'une journée | 4 étapes numérotées (vraie séquence) : Planifier · Consulter · Facturer · Piloter. Chacune : titre, 2–3 phrases, 3 faits courts, capture | blocs alternés 5/7 colonnes | texte puis capture |
 | 5 | **Et autour de la séance** | couvrir le reste sans grille de vignettes | liste en 2 colonnes, rangées à filets : Doctolib, téléphone, documents, courriers, recherche et raccourcis, sauvegardes, mode anonyme, langues | 2 colonnes | 1 colonne |
-| 6 | **Vos données** (bande evergreen 1/2) | lever l'objection « et si je perds tout ? » | 4 cartes de preuve sur fond sombre : sur votre ordinateur · sauvegardes chiffrées · rien ne part sans votre accord · jamais bloqué hors de vos dossiers ; lien vers `/vos-donnees` | titre à gauche, 2 × 2 cartes à droite | empilé |
+| 6 | **Vos données** (bande evergreen 1/2) | lever l'objection « et si je perds tout ? » | 4 cartes de preuve sur fond sombre : sur votre ordinateur · sauvegardes sous votre contrôle · rien ne part sans votre accord · jamais bloqué hors de vos dossiers ; lien vers `/vos-donnees` | titre à gauche, 2 × 2 cartes à droite | empilé |
 | 7 | **Tarif** | conclure l'argument prix | titre centré, une carte unique : prix, ce qui est inclus, conditions de licence en clair, CTA ; à côté, rappel du résultat du Calcul | carte 6 colonnes centrée + note | pleine largeur |
 | 8 | **Changer de logiciel** | lever l'objection de la migration | ce qui s'importe, comment, ce que nous faisons pour vous [à confirmer] ; 3 étapes (vraie séquence) | texte + liste d'étapes | empilé |
 | 9 | **Pourquoi ce logiciel** | preuve humaine | texte du fondateur signé, **nom, photo, ville, année d'installation** [à fournir] | portrait 4 colonnes + texte 8 | portrait au-dessus |
@@ -590,7 +590,7 @@ Variante de H1 à tester : « Votre cabinet tient dans une application. Elle vou
     - Support par e-mail, en français [délai à fournir]
   - CTA : **Essayer 30 jours gratuitement**
   - Sous le CTA : Après votre achat, vous recevez votre clé de licence par e-mail. Elle s'active en la collant dans le logiciel.
-- **Une licence par ordinateur** [règle à fixer dans les CGV] : chaque installation a sa propre base de données ; les postes ne partagent pas leurs données.
+- **Plusieurs ordinateurs** [nombre d'installations par licence à fixer dans les CGV] : chaque installation a sa propre base de données ; les postes ne partagent pas leurs données.
 - **Modules optionnels** [à décider : des noms de modules existent dans le système de licence mais rien n'est bloqué aujourd'hui. Tant qu'aucun module n'est vendu, la phrase « toutes les fonctions incluses » est exacte.]
 - **Note de licence** : Le logiciel fonctionne hors ligne. Si la vérification en ligne de la licence est activée, une connexion au moins une fois tous les 30 jours suffit. [à confirmer : vérification activée ou non dans les versions publiées]
 
@@ -643,7 +643,7 @@ Questions à ne pas publier tant que la réponse n'est pas validée : TVA et men
 - **Erreur de saisie** : Cette adresse e-mail semble incomplète.
 - **Erreur serveur** : L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à {e-mail de contact}.
 
-Page `/essai/merci` : H1 « Votre lien est en route. » · étapes : 1. Ouvrez l'e-mail et téléchargez l'installeur. 2. Installez Medisin. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis « Exécuter quand même » ; sur Mac, ouvrez l'application avec un clic droit puis « Ouvrir ». [captures d'écran à fournir] 3. Suivez l'assistant de démarrage, puis créez votre premier patient. · Lien : Lire la FAQ d'installation.
+Page `/essai/merci` : H1 « Votre lien est en route. » · étapes : 1. Ouvrez l'e-mail et téléchargez l'installeur. 2. Installez Medisin. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis « Exécuter quand même » ; sur Mac, si l'ouverture est bloquée, allez dans Réglages Système → Confidentialité et sécurité, puis cliquez sur « Ouvrir quand même ». [procédure à valider sur la version actuelle de macOS ; captures d'écran à fournir] 3. Suivez l'assistant de démarrage, puis créez votre premier patient. · Lien : Lire la FAQ d'installation.
 
 ### 6.13 Pied de page
 
