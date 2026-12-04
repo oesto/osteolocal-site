@@ -1,21 +1,34 @@
-import { BRAND_NAME, PRICE_EUR, SITE_URL } from './site';
+import { BRAND_NAME, PRICE_MONTHLY_HT, PRICE_YEARLY_HT, SITE_URL } from './site';
 import { FAQ } from './faq';
 
-/** JSON-LD SoftwareApplication : prix = constante du site (pas de date de validité arbitraire). */
+const subscription = (name: string, price: number, billingDuration: string) => ({
+  '@type': 'Offer',
+  name,
+  price: String(price),
+  priceCurrency: 'EUR',
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: String(price),
+    priceCurrency: 'EUR',
+    billingDuration,
+    valueAddedTaxIncluded: false,
+  },
+  availability: 'https://schema.org/InStock',
+});
+
+/** JSON-LD SoftwareApplication : prix = constantes du site (pas de date de validité arbitraire). */
 export const softwareApplication = {
   '@type': 'SoftwareApplication',
   '@id': `${SITE_URL}/#software`,
   name: BRAND_NAME,
   applicationCategory: 'HealthApplication',
-  operatingSystem: 'Windows, macOS',
+  operatingSystem: 'Web',
   description:
-    'Logiciel de cabinet pour ostéopathes : agenda, dossier patient, séance, facturation et statistiques, dans une application installée sur votre ordinateur. Paiement unique, données locales.',
-  offers: {
-    '@type': 'Offer',
-    price: String(PRICE_EUR),
-    priceCurrency: 'EUR',
-    availability: 'https://schema.org/InStock',
-  },
+    'Logiciel de cabinet en ligne pour ostéopathes : agenda, dossier patient, séance, facturation et statistiques, accessible depuis le navigateur, sur abonnement.',
+  offers: [
+    subscription('Abonnement mensuel', PRICE_MONTHLY_HT, 'P1M'),
+    subscription('Abonnement annuel', PRICE_YEARLY_HT, 'P1Y'),
+  ],
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
 

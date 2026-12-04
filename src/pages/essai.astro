@@ -3,55 +3,33 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import PageHero from '../components/PageHero.astro';
 import TrialForm from '../components/TrialForm.astro';
-import { BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
+import { BRAND_NAME, TRIAL_DAYS, CTA_TRIAL_LABEL, CTA_NOTE, typo } from '../content/site';
 
-const conditions = [
-  `${TRIAL_DAYS} jours d’essai complet`,
-  'Sans carte bancaire',
-  'Sans compte à créer',
-];
+const conditions = [`${TRIAL_DAYS} jours d’essai complet`, 'Sans carte bancaire', 'Depuis votre navigateur'];
 ---
 
 <Layout
-  title={`Essai gratuit de ${TRIAL_DAYS} jours — ${BRAND_NAME}`}
-  description={typo(
-    `Essayez ${BRAND_NAME} ${TRIAL_DAYS} jours sur votre propre agenda : accès complet, sans carte bancaire et sans compte. Pour Windows et macOS.`,
-  )}
+  title={`${CTA_TRIAL_LABEL} — ${BRAND_NAME}`}
+  description={typo(`${CTA_NOTE} ${BRAND_NAME}, le logiciel de cabinet en ligne des ostéopathes.`)}
   path="/essai/"
 >
-  <PageHero title={`Essayez ${BRAND_NAME} ${TRIAL_DAYS} jours sur votre propre agenda.`} lead="Téléchargez, installez, travaillez.">
+  <PageHero title={`Essayez ${BRAND_NAME} ${TRIAL_DAYS} jours sur votre propre agenda.`} lead={typo(CTA_NOTE)}>
     <ul class="conditions">
       {conditions.map((c) => <li>{c}</li>)}
     </ul>
   </PageHero>
 
   <Section tone="alt" labelledby="demande-titre">
-    <div class="section-head"><h2 id="demande-titre">Recevoir le lien de téléchargement</h2></div>
+    <div class="section-head"><h2 id="demande-titre">Demander votre essai</h2></div>
     <TrialForm source="page-essai" />
   </Section>
 
-  <Section labelledby="install-titre" id="installation">
-    <div class="section-head">
-      <h2 id="install-titre">Installer {BRAND_NAME}</h2>
-      <p class="lead">Pour Windows et macOS.</p>
-    </div>
-    <ol class="prose install">
-      <li>Téléchargez l’installeur depuis le lien que vous avez reçu.</li>
-      <li>
-        Installez {BRAND_NAME}. L’installeur n’est pas signé par un éditeur certifié : Windows ou macOS peut afficher un
-        avertissement de sécurité.
-        <ul>
-          <li>
-            Sur Windows, si « Windows a protégé votre ordinateur » s’affiche, cliquez sur « Informations complémentaires »
-            puis « Exécuter quand même ».
-          </li>
-          <li>
-            Sur Mac, si l’ouverture est bloquée, allez dans Réglages Système, Confidentialité et sécurité, puis cliquez sur
-            « Ouvrir quand même ».
-          </li>
-        </ul>
-      </li>
-      <li>Suivez l’assistant de démarrage, puis créez votre premier patient.</li>
+  <Section labelledby="etapes-titre">
+    <div class="section-head"><h2 id="etapes-titre">Pour commencer</h2></div>
+    <ol class="prose steps">
+      <li>Demandez votre essai : vous recevez un lien d’accès.</li>
+      <li>Ouvrez {BRAND_NAME} dans votre navigateur.</li>
+      <li>Créez votre premier patient et votre premier rendez-vous.</li>
     </ol>
   </Section>
 </Layout>
@@ -74,10 +52,7 @@ const conditions = [
     font-size: var(--type-caption);
     font-weight: 500;
   }
-  .install {
+  .steps {
     padding-left: 1.25em;
-  }
-  .install ul {
-    margin-top: var(--space-3);
   }
 </style>

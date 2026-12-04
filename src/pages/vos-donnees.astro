@@ -3,58 +3,28 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
-import { BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
-
-const sorties = [
-  'l’envoi d’une facture par e-mail, depuis votre propre adresse ;',
-  'les rendez-vous Doctolib, si vous installez l’extension Chrome ;',
-  'les mises à jour du logiciel, que vous téléchargez quand vous le décidez ;',
-  'l’actualisation des bases de médicaments et la recherche d’adresses ;',
-  'la vérification de licence ;',
-  'un rapport d’erreur, uniquement si vous l’acceptez.',
-];
+import { BRAND_NAME, typo, CTA_TRIAL_LABEL, SHOW_UNVERIFIED_CLAIMS, SECURITY_TITLE } from '../content/site';
 ---
 
 <Layout
-  title={`Vos données, sous votre contrôle — ${BRAND_NAME}`}
-  description={typo(
-    `Où ${BRAND_NAME} stocke vos données, comment les sauvegarder, et ce qui peut sortir de votre ordinateur, sans jargon.`,
-  )}
+  title={`Vos données — ${BRAND_NAME}`}
+  description={typo(`${BRAND_NAME} est un logiciel en ligne : données hébergées de façon sécurisée, et qui restent les vôtres.`)}
   path="/vos-donnees/"
 >
-  <PageHero
-    title="Vos données, sous votre contrôle."
-    lead={`Ce que ${BRAND_NAME} stocke, où, et ce qui peut sortir de votre ordinateur, sans jargon.`}
-  />
+  <PageHero title={SECURITY_TITLE} lead={`Ce qu’il faut savoir sur vos données dans ${BRAND_NAME}, sans jargon.`} />
 
   <Section tone="alt">
     <div class="prose">
       <h2 id="stockage">Où sont vos données</h2>
       <p>
-        Patients, séances, factures et documents sont stockés localement, sur votre ordinateur. L’application de
-        bureau n’envoie pas vos dossiers sur un serveur. Elle fonctionne sans connexion : agenda, séance, facturation et
-        sauvegarde n’ont pas besoin d’Internet.
-      </p>
-      <p>
-        Les mots de passe sont gardés dans le trousseau de votre système. Deux ordinateurs ont chacun leur propre base :
-        ils ne partagent pas leurs données.
+        {BRAND_NAME} est un logiciel en ligne, accessible depuis votre navigateur. Patients, séances, factures et documents
+        sont hébergés de façon sécurisée.
       </p>
 
-      <h2 id="sauvegardes">Sauvegarder et restaurer</h2>
-      <p>
-        Vous sauvegardez dans le dossier de votre choix : disque externe, clé USB, dossier réseau. Une restauration rend vos
-        patients, rendez-vous, séances, factures et documents. Si votre ordinateur tombe en panne, vous réinstallez
-        {BRAND_NAME} et restaurez votre dernière sauvegarde.
-      </p>
-      <p>
-        Les sauvegardes peuvent être chiffrées (AES-256). Cette option est désactivée par défaut : activez-la dans les
-        réglages.
-      </p>
-
-      <h2 id="sorties">Ce qui sort de votre ordinateur, et quand</h2>
-      <p>Rien ne part sans un geste ou un accord de votre part. Les seules sorties possibles sont :</p>
+      <h2 id="echanges">Les échanges avec d’autres services</h2>
       <ul>
-        {sorties.map((s) => <li>{s}</li>)}
+        <li>L’envoi d’une facture par e-mail, depuis votre propre adresse.</li>
+        <li>Les rendez-vous Doctolib, si vous utilisez l’extension Chrome. Rien n’est écrit dans Doctolib.</li>
       </ul>
 
       <h2 id="tracabilite">Traçabilité</h2>
@@ -64,23 +34,21 @@ const sorties = [
         formation.
       </p>
 
-      <h2 id="licence">Si votre licence expire</h2>
-      <p>
-        {BRAND_NAME} passe en lecture seule. Vous consultez et exportez toujours tout, et rien n’est effacé : vous n’êtes
-        jamais enfermé hors de vos dossiers.
-      </p>
+      {SHOW_UNVERIFIED_CLAIMS && (
+        <Fragment>
+          <h2 id="export">Exporter vos données</h2>
+          <p>Vous pouvez exporter vos données.</p>
+        </Fragment>
+      )}
 
-      <p class="caption">
-        Information générale, pas un conseil juridique. Votre conformité au RGPD reste de votre responsabilité ; garder vos
-        données sur votre machine et sous votre contrôle la simplifie.
-      </p>
+      <p class="caption">Information générale, pas un conseil juridique.</p>
     </div>
   </Section>
 
   <Section labelledby="fin-titre">
     <div class="end">
-      <h2 id="fin-titre">Essayez-le {TRIAL_DAYS} jours sur votre propre agenda.</h2>
-      <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+      <h2 id="fin-titre">Essayez-le sur votre propre agenda.</h2>
+      <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
     </div>
   </Section>
 </Layout>

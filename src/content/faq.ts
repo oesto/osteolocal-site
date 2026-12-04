@@ -1,37 +1,52 @@
-import { PRICE_LABEL, TRIAL_DAYS, BRAND_NAME, typo } from './site';
+import {
+  TRIAL_DAYS,
+  BRAND_NAME,
+  PRICE_MONTHLY_HT,
+  PRICE_YEARLY_HT,
+  EXTRA_PRACTITIONER_MONTHLY_HT,
+  DOCTOLIB_COMPARISON,
+  SHOW_UNVERIFIED_CLAIMS,
+  euros,
+  typo,
+} from './site';
 
 export interface FaqItem {
   q: string;
   /** Réponse en texte brut : sert à l'affichage ET au JSON-LD FAQPage. */
   a: string;
-  group: 'Tarif et licence' | 'Données' | 'Installation' | 'Fonctionnalités' | 'Migration';
+  group: 'Tarif et abonnement' | 'Données' | 'Accès' | 'Fonctionnalités' | 'Migration';
 }
 
 const items: FaqItem[] = [
   {
     group: 'Données',
     q: 'Où sont stockées mes données ?',
-    a: "Sur votre ordinateur. L'application de bureau n'envoie pas vos dossiers sur un serveur : ils ne sortent que si vous le décidez (envoi d'une facture par e-mail, par exemple).",
+    a: `${BRAND_NAME} est un logiciel en ligne : vos données sont hébergées de façon sécurisée, et elles restent les vôtres.`,
   },
   {
-    group: 'Données',
-    q: 'Que se passe-t-il si mon ordinateur tombe en panne ?',
-    a: `Vous réinstallez ${BRAND_NAME} et restaurez votre dernière sauvegarde. La restauration rend vos patients, rendez-vous, séances, factures et documents. Pensez à sauvegarder sur un support externe.`,
+    group: 'Accès',
+    q: `Comment accéder à ${BRAND_NAME} ?`,
+    a: 'Depuis votre navigateur web, au cabinet comme ailleurs.',
   },
   {
-    group: 'Données',
-    q: 'Faut-il une connexion Internet ?',
-    a: 'Non pour travailler : agenda, séance, facturation et sauvegarde fonctionnent hors ligne. Une connexion sert aux options : mises à jour, envoi d’e-mails, rendez-vous Doctolib, actualisation des bases de médicaments, recherche d’adresses et vérification de licence.',
+    group: 'Tarif et abonnement',
+    q: `Combien coûte ${BRAND_NAME} ?`,
+    a: `${euros(PRICE_MONTHLY_HT)} HT par mois ou ${euros(PRICE_YEARLY_HT)} HT par an, puis ${euros(EXTRA_PRACTITIONER_MONTHLY_HT)} HT par mois pour chaque praticien supplémentaire. Le prix est affiché sans démonstration à demander, le support et les modules sont inclus, sans module caché.`,
   },
   {
-    group: 'Tarif et licence',
-    q: 'Y a-t-il un abonnement ?',
-    a: `Non. Vous payez ${PRICE_LABEL} une fois.`,
+    group: 'Tarif et abonnement',
+    q: 'Comment fonctionne l’essai gratuit ?',
+    a: `Vous essayez ${BRAND_NAME} pendant ${TRIAL_DAYS} jours avec un accès complet, sans carte bancaire. Pour continuer ensuite, vous choisissez l’abonnement mensuel ou annuel.`,
   },
   {
-    group: 'Tarif et licence',
-    q: 'Que se passe-t-il à la fin de l’essai ?',
-    a: `Vous avez ${TRIAL_DAYS} jours d’accès complet, puis 7 jours pour activer votre clé. Sans clé, ${BRAND_NAME} passe en lecture seule : vous consultez et exportez toujours vos données, rien n’est effacé.`,
+    group: 'Tarif et abonnement',
+    q: 'Plusieurs praticiens peuvent-ils l’utiliser ?',
+    a: `Oui. Chaque praticien supplémentaire coûte ${euros(EXTRA_PRACTITIONER_MONTHLY_HT)} HT par mois.`,
+  },
+  {
+    group: 'Tarif et abonnement',
+    q: `Comment le prix de ${BRAND_NAME} se situe-t-il par rapport à Doctolib ?`,
+    a: DOCTOLIB_COMPARISON,
   },
   {
     group: 'Migration',
@@ -43,29 +58,22 @@ const items: FaqItem[] = [
     q: `${BRAND_NAME} fonctionne-t-il avec Doctolib ?`,
     a: `Oui, en lecture : avec une extension Chrome, vos rendez-vous Doctolib apparaissent dans l’agenda de ${BRAND_NAME}. ${BRAND_NAME} n’écrit rien dans Doctolib et n’est pas un partenaire de Doctolib.`,
   },
-  {
-    group: 'Tarif et licence',
-    q: 'Puis-je l’utiliser sur plusieurs ordinateurs ?',
-    a: 'Chaque installation a sa propre base de données : deux ordinateurs ne partagent pas leurs données.',
-  },
-  {
-    group: 'Installation',
-    q: 'Mac ou Windows ?',
-    a: 'Les deux. À la première installation, Windows ou macOS peut afficher un avertissement de sécurité, car l’installeur n’est pas signé par un éditeur certifié : la page « Essai gratuit » explique pas à pas comment poursuivre.',
-  },
+  ...(SHOW_UNVERIFIED_CLAIMS
+    ? [
+        {
+          group: 'Données' as const,
+          q: 'Puis-je exporter mes données ?',
+          a: 'Oui, vous pouvez exporter vos données.',
+        },
+      ]
+    : []),
   {
     group: 'Données',
-    q: 'Est-ce conforme au RGPD ?',
-    a: `Vos données restent sur votre machine et sous votre contrôle, ce qui simplifie votre conformité. ${BRAND_NAME} garde ses mots de passe dans le trousseau de votre système, trace les suppressions et les modifications de factures, et propose le chiffrement des sauvegardes. Information générale, pas un conseil juridique.`,
+    q: 'Et le RGPD ?',
+    a: 'Vos données restent les vôtres et sont hébergées de façon sécurisée. Les suppressions et les modifications de factures sont tracées. Information générale, pas un conseil juridique.',
   },
 ];
 
 export const FAQ: FaqItem[] = items.map((i) => ({ ...i, q: typo(i.q), a: typo(i.a) }));
 
-export const FAQ_GROUPS = [
-  'Tarif et licence',
-  'Données',
-  'Installation',
-  'Fonctionnalités',
-  'Migration',
-] as const;
+export const FAQ_GROUPS = ['Tarif et abonnement', 'Accès', 'Données', 'Fonctionnalités', 'Migration'] as const;

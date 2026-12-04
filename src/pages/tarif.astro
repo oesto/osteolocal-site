@@ -3,44 +3,39 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import PageHero from '../components/PageHero.astro';
 import PricingCard from '../components/PricingCard.astro';
-import Calcul from '../components/Calcul.astro';
 import Faq from '../components/Faq.astro';
 import Button from '../components/Button.astro';
-import { BRAND_NAME, PRICE_LABEL, TRIAL_DAYS, typo } from '../content/site';
+import { BRAND_NAME, TRIAL_DAYS, typo, CTA_TRIAL_LABEL, PRICE_MONTHLY_HT, PRICE_YEARLY_HT, EXTRA_PRACTITIONER_MONTHLY_HT, CTA_NOTE, euros } from '../content/site';
 import { FAQ } from '../content/faq';
 import { softwareApplication } from '../content/schema';
 
-const faq = FAQ.filter((f) => f.group === 'Tarif et licence');
+const faq = FAQ.filter((f) => f.group === 'Tarif et abonnement');
+const monthly = `${euros(PRICE_MONTHLY_HT)} HT par mois`;
+const yearly = `${euros(PRICE_YEARLY_HT)} HT par an`;
+const extra = `${euros(EXTRA_PRACTITIONER_MONTHLY_HT)} HT par mois par praticien supplémentaire`;
 const timeline = [
-  { when: `Jours 1 à ${TRIAL_DAYS}`, what: 'Essai complet, sans compte ni carte bancaire. Toutes les fonctions sont disponibles.' },
-  { when: 'Les 7 jours suivants', what: 'Un décompte vous laisse le temps d’activer votre clé de licence, en la collant dans le logiciel.' },
-  {
-    when: 'Sans clé',
-    what: `${BRAND_NAME} passe en lecture seule : vous consultez et exportez toujours vos données. Rien n’est effacé.`,
-  },
+  { when: `Jours 1 à ${TRIAL_DAYS}`, what: 'Essai complet, sans carte bancaire.' },
+  { when: 'Pour continuer', what: `Vous choisissez votre abonnement : ${monthly} ou ${yearly}.` },
+  { when: 'À plusieurs', what: `Comptez ${extra}.` },
 ];
 ---
 
 <Layout
-  title={`Tarif — ${BRAND_NAME}, ${PRICE_LABEL} une fois`}
-  description={typo(
-    `${PRICE_LABEL} en paiement unique, sans abonnement. Essai complet de ${TRIAL_DAYS} jours sans carte bancaire. Les conditions de licence, en clair.`,
-  )}
+  title={`Tarif — ${BRAND_NAME}, ${monthly}`}
+  description={typo(`${monthly} ou ${yearly}, ${extra}. Essai complet de ${TRIAL_DAYS} jours sans carte bancaire.`)}
   path="/tarif/"
   schema={[softwareApplication]}
 >
-  <PageHero title={`${PRICE_LABEL}. Une fois.`} lead="Un prix, toutes les fonctions de base, aucun prélèvement mensuel." />
+  <PageHero title={typo(`${monthly}.`)} lead={typo(`Ou ${yearly}. Prix affiché sans démonstration à demander, support et modules inclus, aucun module caché.`)} />
 
   <Section class="tarif-card-section">
     <div class="tarif-card"><PricingCard /></div>
   </Section>
 
-  <Section tone="sand"><Calcul /></Section>
-
   <Section labelledby="apres-titre">
     <div class="section-head">
-      <h2 id="apres-titre">Ce qui se passe après l’essai.</h2>
-      <p class="lead">Des limites dites franchement, et aucune perte de données.</p>
+      <h2 id="apres-titre">De l’essai à l’abonnement.</h2>
+      <p class="lead">{typo(CTA_NOTE)}</p>
     </div>
     <ol class="timeline">
       {
@@ -58,14 +53,14 @@ const timeline = [
   </Section>
 
   <Section tone="alt" labelledby="faq-tarif-titre">
-    <div class="section-head"><h2 id="faq-tarif-titre">Questions sur le tarif et la licence.</h2></div>
+    <div class="section-head"><h2 id="faq-tarif-titre">Questions sur le tarif et l’abonnement.</h2></div>
     <Faq items={faq} />
   </Section>
 
   <Section labelledby="fin-titre">
     <div class="end">
       <h2 id="fin-titre">Essayez-le {TRIAL_DAYS} jours sur votre propre agenda.</h2>
-      <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+      <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
     </div>
   </Section>
 </Layout>

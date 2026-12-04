@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { FOOTER_COLUMNS, BRAND_NAME } from '../content/site';
+import { FOOTER_COLUMNS, BRAND_NAME, HERO_TAGLINE, typo } from '../content/site';
 const year = new Date().getFullYear();
 ---
 
@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <a href="/" aria-label={`${BRAND_NAME}, accueil`} class="site-footer__logo"><Logo /></a>
-        <p>Le logiciel de cabinet des ostéopathes. Payé une fois.</p>
+        <p>{typo(HERO_TAGLINE)}</p>
       </div>
       <nav class="site-footer__cols" aria-label="Pied de page">
         {

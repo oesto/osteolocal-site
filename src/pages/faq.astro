@@ -4,7 +4,7 @@ import Section from '../components/Section.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import Button from '../components/Button.astro';
-import { BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
+import { BRAND_NAME, TRIAL_DAYS, typo, CTA_TRIAL_LABEL } from '../content/site';
 import { FAQ, FAQ_GROUPS } from '../content/faq';
 import { faqPage } from '../content/schema';
 
@@ -14,7 +14,7 @@ const groups = FAQ_GROUPS.map((g) => ({ name: g, items: FAQ.filter((f) => f.grou
 <Layout
   title={`Questions fréquentes — ${BRAND_NAME}`}
   description={typo(
-    `Tarif et licence, données, installation, fonctionnalités, migration : les réponses aux questions que se posent les ostéopathes avant d’adopter ${BRAND_NAME}.`,
+    `Tarif et abonnement, accès, données, fonctionnalités, migration : les réponses aux questions que se posent les ostéopathes avant d’adopter ${BRAND_NAME}.`,
   )}
   path="/faq/"
   schema={[faqPage]}
@@ -35,7 +35,7 @@ const groups = FAQ_GROUPS.map((g) => ({ name: g, items: FAQ.filter((f) => f.grou
       <h2 id="fin-titre">Une autre question ?</h2>
       <p class="lead">Écrivez-nous, ou essayez {BRAND_NAME} {TRIAL_DAYS} jours.</p>
       <div class="end__actions">
-        <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+        <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
         <Button href="/contact/" variant="secondary">Nous contacter</Button>
       </div>
     </div>

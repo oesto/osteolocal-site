@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
 import ProductShot from '../components/ProductShot.astro';
 import CapabilityList from '../components/CapabilityList.astro';
-import { BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
+import { BRAND_NAME, typo, CTA_TRIAL_LABEL, SHOW_UNVERIFIED_CLAIMS } from '../content/site';
 import { DAY_STEPS, AROUND } from '../content/journee';
 import { softwareApplication } from '../content/schema';
 
@@ -38,8 +38,8 @@ const chapters: Chapter[] = [
     title: 'Dossier patient',
     items: [
       'Historique du patient : traitements, allergies, antécédents, événements traumatiques.',
-      'Pathologies codées en CIM-10, base disponible hors ligne.',
-      'Médicaments issus de la base publique BDPM, disponibles hors ligne.',
+      'Pathologies codées en CIM-10.',
+      'Médicaments issus de la base publique BDPM.',
       'Alertes d’interactions et d’allergies.',
       'Filtres patients : âge, dernière visite, impayés, statut, origine.',
       'Liens entre patients, et fusion des doublons sans rien perdre.',
@@ -77,7 +77,8 @@ const chapters: Chapter[] = [
       'Patients qui risquent de ne pas revenir, et qui vous recommande à qui.',
       'Taux de remplissage, annulations et rendez-vous non honorés.',
       'Prévision sur trois mois, avec jours fériés et vacances scolaires.',
-      'Tableau de bord personnalisable ; chaque vue s’exporte en CSV, Excel ou PDF.',
+      'Tableau de bord personnalisable.',
+      ...(SHOW_UNVERIFIED_CLAIMS ? ['Chaque vue s’exporte en CSV, Excel ou PDF.'] : []),
     ],
     shot: { src: step('piloter').image, alt: step('piloter').alt, caption: step('piloter').caption },
   },
@@ -98,11 +99,9 @@ const chapters: Chapter[] = [
       { text: `${BRAND_NAME} n’est pas un partenaire de Doctolib.` },
     ],
   },
-  {
-    id: 'telephone',
-    title: 'Sur votre téléphone',
-    items: [{ text: around('Votre téléphone').text }],
-  },
+  ...(SHOW_UNVERIFIED_CLAIMS
+    ? [{ id: 'telephone', title: 'Sur votre téléphone', items: [{ text: around('Votre téléphone').text }] }]
+    : []),
 ].map((c) => ({
   ...c,
   items: c.items.map((i) => (typeof i === 'string' ? { text: typo(i) } : { text: typo(i.text) })),
@@ -112,14 +111,14 @@ const chapters: Chapter[] = [
 <Layout
   title={`Fonctionnalités — ${BRAND_NAME}`}
   description={typo(
-    `Agenda, dossier patient, séance, facturation, statistiques, documents, Doctolib et téléphone : tout ce que ${BRAND_NAME} fait pour le cabinet d’un ostéopathe.`,
+    `Agenda, dossier patient, séance, facturation, statistiques, documents et Doctolib : tout ce que ${BRAND_NAME} fait pour le cabinet d’un ostéopathe.`,
   )}
   path="/fonctionnalites/"
   schema={[softwareApplication]}
 >
   <PageHero
-    title="Tout le cabinet, dans une seule application."
-    lead={`${BRAND_NAME} couvre la journée d’un ostéopathe, du rendez-vous à la comptabilité, sans module à ajouter pour le quotidien.`}
+    title="Tout le cabinet, dans un seul logiciel en ligne."
+    lead={`${BRAND_NAME} couvre la journée d’un ostéopathe, du rendez-vous à la facturation, depuis votre navigateur. Modules et support inclus, aucun module caché.`}
   />
 
   <Section tone="alt" class="toc-section">
@@ -151,7 +150,7 @@ const chapters: Chapter[] = [
   <Section labelledby="fin-titre">
     <div class="end">
       <h2 id="fin-titre">Essayez-le sur votre propre agenda.</h2>
-      <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+      <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
     </div>
   </Section>
 </Layout>

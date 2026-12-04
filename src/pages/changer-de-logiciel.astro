@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
-import { BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
+import { BRAND_NAME, TRIAL_DAYS, typo, CTA_TRIAL_LABEL } from '../content/site';
 
 const steps = [
   { t: 'Exportez', d: 'Exportez vos patients (et vos rendez-vous) en CSV depuis votre logiciel actuel.' },
@@ -49,7 +49,7 @@ const steps = [
       }
     </ol>
     <div class="cta">
-      <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+      <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
       <p class="caption">Vous pouvez tester l’import sur votre propre fichier pendant l’essai.</p>
     </div>
   </Section>

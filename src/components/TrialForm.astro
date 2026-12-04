@@ -7,7 +7,7 @@
  * - Sans : rien n'est branché, donc pas de champ e-mail factice ; CTA honnête par e-mail.
  */
 import Button from './Button.astro';
-import { CONTACT_EMAIL, TRIAL_MAILTO } from '../content/site';
+import { CONTACT_EMAIL, TRIAL_MAILTO, CTA_TRIAL_LABEL, CTA_NOTE, typo } from '../content/site';
 
 interface Props {
   /** Emplacement du formulaire (transmis au serveur : mesure de conversion sans cookie). */
@@ -53,28 +53,28 @@ const endpoint: string | undefined = import.meta.env.PUBLIC_TRIAL_ENDPOINT || un
             </label>
           </div>
           <input type="hidden" name="source" value={source} />
-          <button type="submit" class="btn btn--primary trial__submit">Recevoir le lien</button>
+          <button type="submit" class="btn btn--primary trial__submit">{CTA_TRIAL_LABEL}</button>
         </div>
         <p class="trial__error" id={`${id}-error`} role="status" aria-live="polite" data-trial-error />
         <p class="caption trial__note" id={`${id}-note`}>
-          Nous vous envoyons le lien de téléchargement, puis quelques conseils de prise en main. Désinscription en un clic.
+          {typo(CTA_NOTE)} Nous vous envoyons le lien d’accès, puis quelques conseils de prise en main. Désinscription en un clic.
           Voir notre <a href="/confidentialite">politique de confidentialité</a>.
         </p>
       </form>
       <div class="trial__done" role="status" aria-live="polite" hidden data-trial-done tabindex="-1">
         <p class="trial__done-title">C’est envoyé.</p>
         <p>
-          Le lien de téléchargement arrive dans votre boîte <strong data-trial-email />. Rien reçu d’ici 5&nbsp;minutes&#8239;? Regardez dans les indésirables.
+          Le lien d’accès arrive dans votre boîte <strong data-trial-email />. Rien reçu d’ici 5&nbsp;minutes&#8239;? Regardez dans les indésirables.
         </p>
       </div>
     </div>
   ) : (
     <div class:list={['trial', 'trial--mailto', onBand && 'trial--band']}>
       <Button href={TRIAL_MAILTO} onBand={onBand}>
-        Demander le lien par e-mail
+        {CTA_TRIAL_LABEL}
       </Button>
       <p class="caption trial__note">
-        L’essai se demande par e-mail à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Aucune adresse n’est
+        {typo(CTA_NOTE)} L’essai se demande par e-mail à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Aucune adresse n’est
         collectée sur ce site. Voir notre <a href="/confidentialite">politique de confidentialité</a>.
       </p>
     </div>
