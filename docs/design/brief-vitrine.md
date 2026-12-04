@@ -442,7 +442,7 @@ Documentation technique : Astro View Transitions https://docs.astro.build/en/gui
 | 7 | **Tarif** | conclure l'argument prix | titre centré, une carte unique : prix, ce qui est inclus, conditions de licence en clair, CTA ; à côté, rappel du résultat du Calcul | carte 6 colonnes centrée + note | pleine largeur |
 | 8 | **Changer de logiciel** | lever l'objection de la migration | ce qui s'importe, comment, ce que nous faisons pour vous [à confirmer] ; 3 étapes (vraie séquence) | texte + liste d'étapes | empilé |
 | 9 | **Pourquoi ce logiciel** | preuve humaine | texte du fondateur signé, **nom, photo, ville, année d'installation** [à fournir] | portrait 4 colonnes + texte 8 | portrait au-dessus |
-| 10 | **FAQ** | répondre aux freins restants | 8–10 questions (§6.10) | colonne de 720 px | idem |
+| 10 | **FAQ** | répondre aux freins restants | 8–12 questions (§6.11) | colonne de 720 px | idem |
 | 11 | **CTA final** (bande evergreen 2/2) | convertir | titre, phrase, formulaire e-mail, conditions | centré, 640 px | pleine largeur |
 | 12 | **Pied de page** | navigation secondaire, légal | 4 colonnes | 4 colonnes | accordéons non ; colonnes empilées |
 
