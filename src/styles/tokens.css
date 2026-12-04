@@ -1,0 +1,113 @@
+/* Tokens du site vitrine — noms repris du brief design §4 (continuité avec l'app, système « Evergreen Clinic »). */
+:root {
+  /* Neutres */
+  --color-canvas: #ffffff;
+  --color-sand-50: #f6f5f1;
+  --color-sand-100: #eeece7;
+  --color-line: #e4e4e7;
+  --color-line-strong: #d4d4d8;
+  --color-ink-400: #8a8a93; /* décor uniquement, jamais du texte */
+  --color-ink-500: #5c5c64;
+  --color-ink-700: #3f3f46;
+  --color-ink-900: #17171c;
+
+  /* Accent evergreen */
+  --color-evergreen-50: #e8f0ee;
+  --color-evergreen-100: #caded9;
+  --color-evergreen-200: #9cc2b9;
+  --color-evergreen-300: #6ba498;
+  --color-evergreen-500: #1a6557;
+  --color-evergreen-700: #003c33;
+  --color-evergreen-800: #002f28;
+  --color-evergreen-900: #00241f;
+
+  /* États */
+  --color-cost: #b3412a;
+  --color-success: #1a6557;
+  --color-success-bg: #e8f0ee;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fbf3e2;
+  --color-error: #b3412a;
+  --color-error-bg: #fbeeea;
+  --color-focus: #1a6557;
+
+  /* Sombre (base d'un futur thème sombre, utilisée aujourd'hui sur les bandes) */
+  --dark-canvas: #0b1311;
+  --dark-surface: #121b18;
+  --dark-surface-2: #1a2622;
+  --dark-line: rgb(255 255 255 / 0.1);
+  --dark-ink: #ecefed;
+  --dark-ink-2: #a9b5b0;
+  --dark-ink-3: #7f8c87;
+  --dark-accent: #9cc2b9;
+
+  /* Polices (fallbacks métriques déclarés dans global.css) */
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Échelle typographique */
+  --type-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+  --type-h1: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --type-h2: clamp(1.875rem, 1.4rem + 1.9vw, 2.875rem);
+  --type-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --type-h4: 1.1875rem;
+  --type-lead: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  --type-body: 1.0625rem;
+  --type-small: 0.9375rem;
+  --type-caption: 0.84375rem;
+  --type-figure-xl: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+  --type-figure: 1.125rem;
+
+  /* Espacements (base 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+  --section-y: clamp(80px, 6vw + 40px, 144px);
+
+  /* Grille */
+  --container: 1200px;
+  --container-text: 720px;
+  --gutter: 16px;
+  --margin-x: 20px;
+
+  /* Rayons, ombre */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-frame: 0 1px 0 rgb(23 23 28 / 0.04), 0 32px 64px -32px rgb(0 36 31 / 0.28);
+
+  /* Mouvement */
+  --dur-instant: 120ms;
+  --dur-quick: 200ms;
+  --dur-enter: 360ms;
+  --dur-signature: 700ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --header-h: 64px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 20px;
+    --margin-x: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 24px;
+    --margin-x: 40px;
+  }
+}
