@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import TrialForm from '../components/TrialForm.astro';
+import { BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
+
+const conditions = [
+  `${TRIAL_DAYS} jours d’essai complet`,
+  'Sans carte bancaire',
+  'Sans compte à créer',
+];
+---
+
+<Layout
+  title={`Essai gratuit de ${TRIAL_DAYS} jours — ${BRAND_NAME}`}
+  description={typo(
+    `Essayez ${BRAND_NAME} ${TRIAL_DAYS} jours sur votre propre agenda : accès complet, sans carte bancaire et sans compte. Pour Windows et macOS.`,
+  )}
+  path="/essai/"
+>
+  <PageHero title={`Essayez ${BRAND_NAME} ${TRIAL_DAYS} jours sur votre propre agenda.`} lead="Téléchargez, installez, travaillez.">
+    <ul class="conditions">
+      {conditions.map((c) => <li>{c}</li>)}
+    </ul>
+  </PageHero>
+
+  <Section tone="alt" labelledby="demande-titre">
+    <div class="section-head"><h2 id="demande-titre">Recevoir le lien de téléchargement</h2></div>
+    <TrialForm source="page-essai" />
+  </Section>
+
+  <Section labelledby="install-titre" id="installation">
+    <div class="section-head">
+      <h2 id="install-titre">Installer {BRAND_NAME}</h2>
+      <p class="lead">Pour Windows et macOS.</p>
+    </div>
+    <ol class="prose install">
+      <li>Téléchargez l’installeur depuis le lien que vous avez reçu.</li>
+      <li>
+        Installez {BRAND_NAME}. L’installeur n’est pas signé par un éditeur certifié : Windows ou macOS peut afficher un
+        avertissement de sécurité.
+        <ul>
+          <li>
+            Sur Windows, si « Windows a protégé votre ordinateur » s’affiche, cliquez sur « Informations complémentaires »
+            puis « Exécuter quand même ».
+          </li>
+          <li>
+            Sur Mac, si l’ouverture est bloquée, allez dans Réglages Système, Confidentialité et sécurité, puis cliquez sur
+            « Ouvrir quand même ».
+          </li>
+        </ul>
+      </li>
+      <li>Suivez l’assistant de démarrage, puis créez votre premier patient.</li>
+    </ol>
+  </Section>
+</Layout>
+
+<style>
+  .conditions {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .conditions li {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-xs);
+    background: var(--color-sand-100);
+    color: var(--color-ink-700);
+    font-size: var(--type-caption);
+    font-weight: 500;
+  }
+  .install {
+    padding-left: 1.25em;
+  }
+  .install ul {
+    margin-top: var(--space-3);
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { BRAND_NAME } from '../content/site';
+---
+
+<Layout title={`Page introuvable — ${BRAND_NAME}`} description="Cette page n’existe pas ou a été déplacée." path="/404/" noindex>
+  <PageHero title="Cette page n’existe pas." lead="Elle a peut-être été déplacée. Voici où continuer.">
+    <Button href="/">Accueil</Button>
+    <Button href="/fonctionnalites/" variant="secondary">Fonctionnalités</Button>
+    <Button href="/essai/" variant="secondary">Essai gratuit</Button>
+  </PageHero>
+</Layout>

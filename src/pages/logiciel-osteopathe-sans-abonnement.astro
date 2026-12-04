@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Calcul from '../components/Calcul.astro';
+import Button from '../components/Button.astro';
+import { BRAND_NAME, PRICE_LABEL, TRIAL_DAYS, typo } from '../content/site';
+import { softwareApplication } from '../content/schema';
+---
+
+<Layout
+  title={`Logiciel d’ostéopathe sans abonnement — ${BRAND_NAME}`}
+  description={typo(
+    `Un logiciel de cabinet pour ostéopathes sans abonnement mensuel : agenda, dossier patient, facturation et statistiques, installés sur votre ordinateur. Essai gratuit de ${TRIAL_DAYS} jours.`,
+  )}
+  path="/logiciel-osteopathe-sans-abonnement/"
+  schema={[softwareApplication]}
+>
+  <PageHero
+    title="Un logiciel d’ostéopathe sans abonnement."
+    lead={`Un abonnement se paie chaque mois, tant que vous exercez. ${BRAND_NAME} se paie une fois, et fonctionne sur votre ordinateur.`}
+  />
+
+  <Section tone="alt">
+    <article class="prose">
+      <h2>Ce que coûte un abonnement, au fil des années</h2>
+      <p>
+        Un logiciel de cabinet vendu par abonnement ne s’arrête jamais de coûter. Le montant mensuel paraît faible, mais il
+        s’ajoute mois après mois, année après année, aussi longtemps que vous exercez. Le jour où vous voulez changer de
+        logiciel, il faut en plus récupérer vos dossiers.
+      </p>
+      <p>
+        Pour savoir ce que cela représente pour vous, le plus simple est de faire le calcul avec le montant de votre
+        dernière facture : le registre plus bas le fait sur 5 et sur 10 ans.
+      </p>
+
+      <h2>Ce que couvre {BRAND_NAME}</h2>
+      <p>
+        {BRAND_NAME} suit l’ordre de la journée d’un ostéopathe. L’agenda affiche vos rendez-vous par jour, semaine, mois ou
+        liste, vérifie les conflits et propose les créneaux libres. Le dossier du patient réunit son historique :
+        traitements, allergies, antécédents, pathologies codées en CIM-10. Pendant la séance, un formulaire structuré ne
+        perd jamais une saisie, avec un schéma corporel face et dos.
+      </p>
+      <p>
+        La facture part de la séance : paiement en plusieurs fois ou partiel, numérotation continue, PDF, impression ou
+        envoi par e-mail depuis votre propre adresse. Les statistiques donnent le chiffre d’affaires, les annulations et une
+        prévision sur trois mois. Le détail est dans la page <a href="/fonctionnalites/">Fonctionnalités</a>.
+      </p>
+
+      <h2>Ce que « sans abonnement » veut dire ici</h2>
+      <p>
+        Vous payez {PRICE_LABEL} une fois, après un essai complet de {TRIAL_DAYS} jours, sans carte bancaire et sans compte.
+        À la fin de l’essai, vous avez 7 jours pour activer votre clé de licence. Sans clé, {BRAND_NAME} passe en lecture
+        seule : vous consultez et exportez toujours vos données, et rien n’est effacé.
+      </p>
+      <p>
+        Les mises à jour ne s’installent jamais sans votre accord : {BRAND_NAME} vous prévient, et vous choisissez quand
+        les télécharger et redémarrer.
+      </p>
+
+      <h2>Vos données restent chez vous</h2>
+      <p>
+        L’application de bureau garde patients, séances, factures et documents sur votre ordinateur, et fonctionne sans
+        Internet. Vous sauvegardez dans le dossier de votre choix, et les sauvegardes peuvent être chiffrées. Aucune donnée
+        ne part sans un geste de votre part, comme l’envoi d’une facture par e-mail. Les détails sont sur la page
+        <a href="/vos-donnees/">Vos données</a>.
+      </p>
+      <p>
+        Une limite à connaître : chaque installation a sa propre base de données. Deux ordinateurs ne partagent pas leurs
+        données.
+      </p>
+
+      <h2>Changer sans tout ressaisir</h2>
+      <p>
+        {BRAND_NAME} importe vos patients et vos rendez-vous depuis un fichier CSV, y compris l’export de Perfactive. Vous
+        pouvez les repérer et fusionner les doublons sans rien perdre. La marche à suivre est détaillée sur la page
+        <a href="/changer-de-logiciel/">Changer de logiciel</a>.
+      </p>
+    </article>
+  </Section>
+
+  <Section tone="sand"><Calcul /></Section>
+
+  <Section labelledby="fin-titre">
+    <div class="end">
+      <h2 id="fin-titre">Essayez-le {TRIAL_DAYS} jours sur votre propre agenda.</h2>
+      <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .end {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+</style>

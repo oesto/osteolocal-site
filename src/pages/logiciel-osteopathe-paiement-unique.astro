@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Calcul from '../components/Calcul.astro';
+import Button from '../components/Button.astro';
+import { BRAND_NAME, PRICE_LABEL, TRIAL_DAYS, typo } from '../content/site';
+import { softwareApplication } from '../content/schema';
+---
+
+<Layout
+  title={`Logiciel d’ostéopathe en paiement unique — ${BRAND_NAME}`}
+  description={typo(
+    `${BRAND_NAME} : le logiciel de cabinet des ostéopathes, ${PRICE_LABEL} en paiement unique. Ce qui est inclus, ce qui se passe après l’essai de ${TRIAL_DAYS} jours, et les limites dites franchement.`,
+  )}
+  path="/logiciel-osteopathe-paiement-unique/"
+  schema={[softwareApplication]}
+>
+  <PageHero
+    title="Un logiciel d’ostéopathe en paiement unique."
+    lead={`${PRICE_LABEL}, une fois. Voici ce que vous payez, ce qui est inclus et ce qui se passe ensuite.`}
+  />
+
+  <Section tone="alt">
+    <article class="prose">
+      <h2>Ce que vous payez</h2>
+      <p>
+        Une licence de {BRAND_NAME} coûte {PRICE_LABEL}, en paiement unique. Aucun prélèvement mensuel ne vient ensuite. Après
+        votre achat, vous recevez votre clé de licence par e-mail, et vous l’activez en la collant dans le logiciel.
+      </p>
+
+      <h2>Ce qui est inclus</h2>
+      <ul>
+        <li>L’agenda, le dossier patient, la séance, la facturation, les statistiques, les documents et les courriers.</li>
+        <li>Les bases de médicaments (BDPM) et de pathologies (CIM-10), disponibles hors ligne.</li>
+        <li>Un essai complet de {TRIAL_DAYS} jours, sans carte bancaire.</li>
+        <li>Les mises à jour, installées quand vous le décidez.</li>
+        <li>Un support par e-mail, en français.</li>
+      </ul>
+
+      <h2>L’essai, puis la licence</h2>
+      <p>
+        Vous commencez par {TRIAL_DAYS} jours d’accès complet, sans compte. Ensuite, 7 jours de décompte vous laissent le
+        temps d’activer votre clé. Si vous ne l’activez pas, {BRAND_NAME} passe en lecture seule : vous continuez à
+        consulter et à exporter vos données, et rien n’est effacé. Le logiciel fonctionne hors ligne ; une connexion ne
+        sert qu’aux options, comme les mises à jour ou l’envoi d’e-mails.
+      </p>
+
+      <h2>Ce qu’un paiement unique ne change pas</h2>
+      <p>
+        Chaque installation a sa propre base de données. Si vous installez {BRAND_NAME} sur deux ordinateurs, ils ne
+        partagent pas leurs données. Et le logiciel installé sur Windows ou sur macOS n’est pas signé par un éditeur
+        certifié : le système peut afficher un avertissement à la première installation, que la page
+        <a href="/essai/#installation">Essai gratuit</a> explique pas à pas.
+      </p>
+
+      <h2>Reprendre votre activité</h2>
+      <p>
+        Si vous utilisez déjà un logiciel, {BRAND_NAME} importe vos patients et vos rendez-vous depuis des fichiers CSV, y
+        compris l’export de Perfactive. Pour les questions pratiques, voyez la <a href="/faq/">FAQ</a> ; pour le détail des
+        fonctions, la page <a href="/fonctionnalites/">Fonctionnalités</a>.
+      </p>
+    </article>
+  </Section>
+
+  <Section tone="sand"><Calcul /></Section>
+
+  <Section labelledby="fin-titre">
+    <div class="end">
+      <h2 id="fin-titre">Essayez-le {TRIAL_DAYS} jours sur votre propre agenda.</h2>
+      <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .end {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+</style>

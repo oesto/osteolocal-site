@@ -1,0 +1,210 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import ProductShot from '../components/ProductShot.astro';
+import CapabilityList from '../components/CapabilityList.astro';
+import { BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
+import { DAY_STEPS, AROUND } from '../content/journee';
+import { softwareApplication } from '../content/schema';
+
+const step = (id: string) => DAY_STEPS.find((s) => s.id === id)!;
+const around = (title: string) => AROUND.find((a) => a.title === title)!;
+
+interface Chapter {
+  id: string;
+  title: string;
+  intro?: string;
+  items: { text: string }[];
+  shot?: { src: any; alt: string; caption: string };
+}
+
+const chapters: Chapter[] = [
+  {
+    id: 'agenda',
+    title: 'Agenda',
+    items: [
+      'Vues jour, semaine, mois et liste des 60 prochains jours.',
+      'Déplacement d’un rendez-vous à la souris, durée ajustée en tirant son bord.',
+      'Vérification des conflits et de vos horaires ; double réservation refusée sauf si vous le décidez.',
+      'Créneaux libres de la journée proposés à la prise de rendez-vous.',
+      'Rendez-vous récurrents et congés.',
+    ],
+    shot: { src: step('planifier').image, alt: step('planifier').alt, caption: step('planifier').caption },
+  },
+  {
+    id: 'dossier-patient',
+    title: 'Dossier patient',
+    items: [
+      'Historique du patient : traitements, allergies, antécédents, événements traumatiques.',
+      'Pathologies codées en CIM-10, base disponible hors ligne.',
+      'Médicaments issus de la base publique BDPM, disponibles hors ligne.',
+      'Alertes d’interactions et d’allergies.',
+      'Filtres patients : âge, dernière visite, impayés, statut, origine.',
+      'Liens entre patients, et fusion des doublons sans rien perdre.',
+    ],
+    shot: { src: step('consulter').image, alt: step('consulter').alt, caption: step('consulter').caption },
+  },
+  {
+    id: 'seance',
+    title: 'Séance',
+    items: [
+      'Un seul formulaire structuré, qui ne perd jamais une saisie.',
+      'Minuteur de séance.',
+      'Schéma corporel face et dos pour noter les zones douloureuses.',
+      'L’historique du patient reste à côté pendant la saisie.',
+      'En fin de séance, la facture et le patient suivant sont à un clic.',
+    ],
+  },
+  {
+    id: 'facturation',
+    title: 'Facturation et paiements',
+    items: [
+      'La facture part de la séance.',
+      'Paiement en plusieurs fois ou partiel.',
+      'Numérotation continue, avoirs sans trou : une facture émise ne se modifie plus, on la corrige par un avoir.',
+      'PDF, impression ou envoi par e-mail depuis votre propre adresse (Gmail ou votre messagerie).',
+      'En option, un lien pour laisser un avis Google.',
+    ],
+    shot: { src: step('facturer').image, alt: step('facturer').alt, caption: step('facturer').caption },
+  },
+  {
+    id: 'statistiques',
+    title: 'Statistiques',
+    items: [
+      'Chiffre d’affaires du mois et tendances comparées.',
+      'Patients qui risquent de ne pas revenir, et qui vous recommande à qui.',
+      'Taux de remplissage, annulations et rendez-vous non honorés.',
+      'Prévision sur trois mois, avec jours fériés et vacances scolaires.',
+      'Tableau de bord personnalisable ; chaque vue s’exporte en CSV, Excel ou PDF.',
+    ],
+    shot: { src: step('piloter').image, alt: step('piloter').alt, caption: step('piloter').caption },
+  },
+  {
+    id: 'documents',
+    title: 'Documents et courriers',
+    items: [
+      around('Documents').text,
+      around('Courriers').text,
+      around('Recherche et raccourcis').text,
+    ].map((t) => ({ text: t })),
+  },
+  {
+    id: 'doctolib',
+    title: 'Doctolib',
+    items: [
+      { text: around('Vos rendez-vous Doctolib').text },
+      { text: `${BRAND_NAME} n’est pas un partenaire de Doctolib.` },
+    ],
+  },
+  {
+    id: 'telephone',
+    title: 'Sur votre téléphone',
+    items: [{ text: around('Votre téléphone').text }],
+  },
+].map((c) => ({
+  ...c,
+  items: c.items.map((i) => (typeof i === 'string' ? { text: typo(i) } : { text: typo(i.text) })),
+}));
+---
+
+<Layout
+  title={`Fonctionnalités — ${BRAND_NAME}`}
+  description={typo(
+    `Agenda, dossier patient, séance, facturation, statistiques, documents, Doctolib et téléphone : tout ce que ${BRAND_NAME} fait pour le cabinet d’un ostéopathe.`,
+  )}
+  path="/fonctionnalites/"
+  schema={[softwareApplication]}
+>
+  <PageHero
+    title="Tout le cabinet, dans une seule application."
+    lead={`${BRAND_NAME} couvre la journée d’un ostéopathe, du rendez-vous à la comptabilité, sans module à ajouter pour le quotidien.`}
+  />
+
+  <Section tone="alt" class="toc-section">
+    <nav aria-label="Sommaire des fonctionnalités">
+      <ul class="toc">
+        {chapters.map((c) => <li><a href={`#${c.id}`}>{c.title}</a></li>)}
+      </ul>
+    </nav>
+  </Section>
+
+  {
+    chapters.map((c, i) => (
+      <Section id={c.id} labelledby={`${c.id}-titre`} tone={i % 2 === 1 ? 'alt' : 'canvas'}>
+        <div class:list={['chapter', !c.shot && 'chapter--text']}>
+          <div class="chapter__text">
+            <h2 id={`${c.id}-titre`}>{c.title}</h2>
+            <CapabilityList columns={1} items={c.items} />
+          </div>
+          {c.shot && (
+            <div class="chapter__shot">
+              <ProductShot src={c.shot.src} alt={c.shot.alt} caption={c.shot.caption} />
+            </div>
+          )}
+        </div>
+      </Section>
+    ))
+  }
+
+  <Section labelledby="fin-titre">
+    <div class="end">
+      <h2 id="fin-titre">Essayez-le sur votre propre agenda.</h2>
+      <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .toc-section {
+    padding-block: var(--space-6);
+  }
+  .toc {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+  .toc a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-weight: 500;
+    color: var(--color-ink-900);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .toc a:hover {
+    border-bottom-color: var(--color-evergreen-500);
+  }
+  .chapter {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .chapter__text {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+  @media (min-width: 1024px) {
+    .chapter {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .chapter__text {
+      grid-column: 1 / 6;
+    }
+    .chapter__shot {
+      grid-column: 6 / -1;
+    }
+    .chapter--text .chapter__text {
+      grid-column: 1 / 9;
+    }
+  }
+  .end {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+</style>

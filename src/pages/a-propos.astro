@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
+---
+
+<Layout
+  title={`À propos — ${BRAND_NAME}`}
+  description={typo(`Pourquoi ${BRAND_NAME} existe : un logiciel écrit par un ostéopathe pour son propre cabinet, payé une fois.`)}
+  path="/a-propos/"
+>
+  <PageHero title="Écrit par un ostéopathe, pour son propre cabinet." />
+
+  <Section tone="alt">
+    <div class="prose">
+      <blockquote class="quote">
+        <p>
+          « Je voulais baisser les coûts de mon cabinet. Les logiciels existants étaient chers, lourds, et facturés chaque
+          mois. Alors j’ai construit celui dont j’avais besoin&#8239;: complet, rapide, payé une fois. »
+        </p>
+      </blockquote>
+      <h2>La promesse</h2>
+      <p>
+        {BRAND_NAME} se paie une fois, et vos données restent chez vous : sur votre ordinateur, sauvegardées là où vous le
+        décidez. Si votre licence n’est pas renouvelée, vous passez en lecture seule et vous exportez toujours tout.
+      </p>
+      <p>
+        Le logiciel couvre la journée d’un ostéopathe, de l’agenda à la facturation, et fonctionne même sans Internet.
+      </p>
+      <p>Une question ? <a href="/contact/">Écrivez-nous</a>.</p>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="end">
+      <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .quote {
+    margin: 0;
+  }
+  .quote p {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--type-h3);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--color-ink-900);
+    max-width: none;
+  }
+</style>
