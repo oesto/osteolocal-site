@@ -1,0 +1,80 @@
+---
+import Button from './Button.astro';
+import { PRICE_LABEL, PRICE_EUR, BRAND_NAME, TRIAL_DAYS, typo } from '../content/site';
+
+interface Props {
+  headingId?: string;
+}
+const { headingId = 'prix-titre' } = Astro.props;
+const included = [
+  'Agenda, dossier patient, séance, facturation, statistiques, documents et courriers',
+  'Bases BDPM et CIM-10 hors ligne',
+  `Essai complet de ${TRIAL_DAYS} jours, sans carte bancaire`,
+  'Les mises à jour, installées quand vous le décidez',
+  'Support par e-mail, en français',
+].map(typo);
+---
+
+<article class="price" aria-labelledby={headingId}>
+  <p class="price__amount" id={headingId}>
+    <span class="figure price__value" aria-label={`${PRICE_EUR} euros`}>{PRICE_LABEL}</span>
+    <span class="price__once">paiement unique</span>
+  </p>
+  <ul class="price__list">
+    {included.map((i) => <li>{i}</li>)}
+  </ul>
+  <Button href="/essai" block>Essayer {TRIAL_DAYS} jours gratuitement</Button>
+  <p class="caption">
+    {typo('Après votre achat, vous recevez votre clé de licence par e-mail. Elle s’active en la collant dans le logiciel.')}
+  </p>
+  <p class="caption price__multi">
+    {typo(`Plusieurs ordinateurs : chaque installation a sa propre base de données ; les postes ne partagent pas leurs données.`)}
+  </p>
+</article>
+
+<style>
+  .price {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas);
+    text-align: left;
+  }
+  @media (min-width: 768px) {
+    .price {
+      padding: var(--space-6);
+    }
+  }
+  .price__amount {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .price__value {
+    font-size: var(--type-figure-xl);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-evergreen-700);
+  }
+  .price__once {
+    color: var(--color-ink-500);
+    font-weight: 500;
+  }
+  .price__list {
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+  .price__list li {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-line);
+  }
+  .price__multi {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+</style>

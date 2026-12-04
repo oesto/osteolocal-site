@@ -1,0 +1,39 @@
+---
+import { typo } from '../content/site';
+
+interface Props {
+  title: string;
+  lead?: string;
+}
+const { title: rawTitle, lead: rawLead } = Astro.props;
+const title = typo(rawTitle);
+const lead = rawLead ? typo(rawLead) : undefined;
+---
+
+<header class="page-hero">
+  <div class="container">
+    <h1 class="enter">{title}</h1>
+    {lead && <p class="lead enter" style="--i:1">{lead}</p>}
+    <div class="page-hero__extra enter" style="--i:2"><slot /></div>
+  </div>
+</header>
+
+<style>
+  .page-hero {
+    padding-block: var(--space-8) var(--space-9);
+  }
+  .page-hero .container {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .page-hero__extra:empty {
+    display: none;
+  }
+  .page-hero__extra {
+    margin-top: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

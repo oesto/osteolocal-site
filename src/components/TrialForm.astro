@@ -1,0 +1,271 @@
+---
+/**
+ * Demande d'essai (brief §4.7 « Formulaire d'essai », copy §6.12).
+ *
+ * Règle : on n'affiche JAMAIS de confirmation tant que le serveur n'a pas répondu 2xx.
+ * - Avec `PUBLIC_TRIAL_ENDPOINT` : vrai formulaire (validation, états, POST JSON {email, source}).
+ * - Sans : rien n'est branché, donc pas de champ e-mail factice ; CTA honnête par e-mail.
+ */
+import Button from './Button.astro';
+import { CONTACT_EMAIL, TRIAL_MAILTO } from '../content/site';
+
+interface Props {
+  /** Emplacement du formulaire (transmis au serveur : mesure de conversion sans cookie). */
+  source: string;
+  onBand?: boolean;
+  id?: string;
+}
+const { source, onBand = false, id = 'essai-form' } = Astro.props;
+const endpoint: string | undefined = import.meta.env.PUBLIC_TRIAL_ENDPOINT || undefined;
+---
+
+{
+  endpoint ? (
+    <div class:list={['trial', onBand && 'trial--band']} data-trial>
+      <form
+        class="trial__form"
+        method="post"
+        action={endpoint}
+        novalidate
+        data-trial-form
+        data-endpoint={endpoint}
+        data-contact={CONTACT_EMAIL}
+      >
+        <div class="trial__row">
+          <div class="trial__field">
+            <label for={`${id}-email`}>Votre e-mail professionnel</label>
+            <input
+              id={`${id}-email`}
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="prenom@cabinet.fr"
+              required
+              aria-describedby={`${id}-error ${id}-note`}
+            />
+          </div>
+          {/* Piège à robots : champ masqué, ignoré des lecteurs d'écran et du clavier. */}
+          <div class="trial__trap" aria-hidden="true">
+            <label>
+              Ne pas remplir
+              <input type="text" name="website" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <input type="hidden" name="source" value={source} />
+          <button type="submit" class="btn btn--primary trial__submit">Recevoir le lien</button>
+        </div>
+        <p class="trial__error" id={`${id}-error`} role="status" aria-live="polite" data-trial-error />
+        <p class="caption trial__note" id={`${id}-note`}>
+          Nous vous envoyons le lien de téléchargement, puis quelques conseils de prise en main. Désinscription en un clic.
+          Voir notre <a href="/confidentialite">politique de confidentialité</a>.
+        </p>
+      </form>
+      <div class="trial__done" role="status" aria-live="polite" hidden data-trial-done tabindex="-1">
+        <p class="trial__done-title">C’est envoyé.</p>
+        <p>
+          Le lien de téléchargement arrive dans votre boîte <strong data-trial-email />. Rien reçu d’ici 5&nbsp;minutes&#8239;? Regardez dans les indésirables.
+        </p>
+      </div>
+    </div>
+  ) : (
+    <div class:list={['trial', 'trial--mailto', onBand && 'trial--band']}>
+      <Button href={TRIAL_MAILTO} onBand={onBand}>
+        Demander le lien par e-mail
+      </Button>
+      <p class="caption trial__note">
+        L’essai se demande par e-mail à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Aucune adresse n’est
+        collectée sur ce site. Voir notre <a href="/confidentialite">politique de confidentialité</a>.
+      </p>
+    </div>
+  )
+}
+
+<script>
+  const MSG_INVALID = 'Cette adresse e-mail semble incomplète.';
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  document.querySelectorAll<HTMLFormElement>('[data-trial-form]').forEach((form) => {
+    const wrap = form.closest<HTMLElement>('[data-trial]')!;
+    const input = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+    const trap = form.querySelector<HTMLInputElement>('input[name="website"]')!;
+    const source = form.querySelector<HTMLInputElement>('input[name="source"]')!.value;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const error = form.querySelector<HTMLElement>('[data-trial-error]')!;
+    const done = wrap.querySelector<HTMLElement>('[data-trial-done]')!;
+    const endpoint = form.dataset.endpoint!;
+    const contact = form.dataset.contact!;
+
+    const fail = (msg: string, html = false) => {
+      error.replaceChildren();
+      if (html) {
+        error.append(msg + ' ');
+        const a = document.createElement('a');
+        a.href = `mailto:${contact}`;
+        a.textContent = contact;
+        error.append(a, '.');
+      } else {
+        error.textContent = msg;
+      }
+      input.setAttribute('aria-invalid', 'true');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.textContent = '';
+      input.removeAttribute('aria-invalid');
+      const email = input.value.trim();
+      if (!EMAIL_RE.test(email)) {
+        fail(MSG_INVALID);
+        input.focus();
+        return;
+      }
+      if (trap.value) return; // robot : on n'envoie rien
+
+      submit.disabled = true;
+      const label = submit.textContent;
+      submit.textContent = 'Envoi…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email, source }),
+        });
+        // Confirmation uniquement après une réponse 2xx du serveur.
+        if (!res.ok) throw new Error(String(res.status));
+        wrap.querySelector('[data-trial-email]')!.textContent = email;
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        fail('L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à', true);
+        submit.disabled = false;
+        submit.textContent = label;
+      }
+    });
+
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid')) {
+        input.removeAttribute('aria-invalid');
+        error.textContent = '';
+      }
+    });
+  });
+</script>
+
+<style>
+  .trial {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 640px;
+  }
+  .trial--mailto {
+    justify-items: start;
+    gap: var(--space-4);
+  }
+  .trial__row {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .trial__row {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .trial__field {
+      grid-column: 1;
+    }
+  }
+  .trial__field {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .trial__field label {
+    font-weight: 600;
+    color: var(--color-ink-900);
+  }
+  .trial__field input {
+    height: 48px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    font: inherit;
+    color: var(--color-ink-900);
+  }
+  .trial__field input::placeholder {
+    color: var(--color-ink-500);
+  }
+  .trial__field input[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+  .trial__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .trial__submit {
+    border: 0;
+    cursor: pointer;
+  }
+  .trial__submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .trial__error {
+    min-height: 0;
+    color: var(--color-error);
+    font-size: var(--type-small);
+    font-weight: 500;
+  }
+  .trial__error:empty {
+    display: none;
+  }
+  .trial__done {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--color-success-bg);
+    color: var(--color-evergreen-700);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .trial__done[hidden] {
+    display: none;
+  }
+  .trial__done-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--type-h3);
+    color: var(--color-evergreen-700);
+  }
+  .trial__done:focus {
+    outline: none;
+  }
+
+  /* Sur bande evergreen */
+  .trial--band .trial__field label {
+    color: #fff;
+  }
+  .trial--band .caption,
+  .trial--band .trial__note {
+    color: var(--color-evergreen-100);
+  }
+  .trial--band .trial__note a {
+    color: var(--color-evergreen-200);
+  }
+  .trial--band .trial__submit {
+    background: #fff;
+    color: var(--color-ink-900);
+  }
+  .trial--band .trial__submit:hover {
+    background: var(--color-evergreen-100);
+  }
+  .trial--band .trial__error {
+    color: #ffd9cf;
+  }
+  .trial--band .trial__field input[aria-invalid='true'] {
+    border-color: #ffd9cf;
+  }
+</style>

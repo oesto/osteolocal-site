@@ -1,0 +1,112 @@
+---
+import Logo from './Logo.astro';
+import { FOOTER_COLUMNS, BRAND_NAME } from '../content/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a href="/" aria-label={`${BRAND_NAME}, accueil`} class="site-footer__logo"><Logo /></a>
+        <p>Le logiciel de cabinet des ostéopathes. Payé une fois.</p>
+      </div>
+      <nav class="site-footer__cols" aria-label="Pied de page">
+        {
+          FOOTER_COLUMNS.map((col) => (
+            <div>
+              <h2 class="site-footer__title">{col.title}</h2>
+              <ul>
+                {col.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+    <p class="site-footer__legal">© {year} {BRAND_NAME}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-evergreen-900);
+    color: var(--dark-ink-2);
+    padding-block: var(--space-9) var(--space-6);
+    font-size: var(--type-small);
+  }
+  .site-footer__top {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 1024px) {
+    .site-footer__top {
+      grid-template-columns: 4fr 8fr;
+      gap: var(--gutter);
+    }
+  }
+  .site-footer__brand {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+  .site-footer__logo {
+    text-decoration: none;
+    justify-self: start;
+  }
+  .site-footer__logo :global(.logo__name) {
+    color: #fff;
+  }
+  .site-footer__logo :global(.logo__mark) {
+    background: var(--color-evergreen-700);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+  .site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--gutter);
+  }
+  @media (min-width: 768px) {
+    .site-footer__cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .site-footer__title {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--color-evergreen-100);
+    margin-bottom: var(--space-3);
+    max-width: none;
+  }
+  .site-footer ul {
+    list-style: none;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .site-footer a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    color: var(--dark-ink-2);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .site-footer a:focus-visible {
+    outline-color: #fff;
+  }
+  .site-footer__legal {
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--dark-line);
+    color: var(--dark-ink-2);
+  }
+</style>

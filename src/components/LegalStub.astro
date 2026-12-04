@@ -1,0 +1,29 @@
+---
+/**
+ * Page juridique non rédigée : le brief la marque [à fournir] (rédaction juridique).
+ * Elle est exclue de l'indexation et du sitemap ; on ne publie aucun texte inventé.
+ */
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import { BRAND_NAME, CONTACT_EMAIL } from '../content/site';
+
+interface Props {
+  title: string;
+  path: string;
+  what: string;
+}
+const { title, path, what } = Astro.props;
+---
+
+<Layout title={`${title} — ${BRAND_NAME}`} description={`${title} du site ${BRAND_NAME}.`} path={path} noindex>
+  <PageHero title={title} />
+  <Section tone="alt">
+    <div class="prose">
+      <p>
+        {what} Ce document est en cours de rédaction et sera publié avant l’ouverture commerciale du site.
+      </p>
+      <p>Pour toute question en attendant : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </div>
+  </Section>
+</Layout>

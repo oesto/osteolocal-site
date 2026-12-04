@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  /** Capture au-dessus de la ligne de flottaison : chargement prioritaire. */
+  priority?: boolean;
+  widths?: number[];
+  sizes?: string;
+  /** Mobile : recadre la capture sur la zone utile (brief §5.1 section 2). */
+  cropMobile?: boolean;
+}
+const {
+  src,
+  alt,
+  caption,
+  priority = false,
+  widths = [480, 800, 1200],
+  sizes = '(min-width: 1280px) 1200px, (min-width: 768px) 92vw, 100vw',
+  cropMobile = false,
+} = Astro.props;
+---
+
+<figure class:list={['shot', cropMobile && 'shot--crop']}>
+  <Picture
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat="png"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding={priority ? 'sync' : 'async'}
+    pictureAttributes={{ class: 'shot__pic' }}
+    class="shot__img"
+  />
+  {caption && <figcaption class="caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .shot {
+    margin: 0;
+  }
+  .shot :global(.shot__pic) {
+    display: block;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-frame);
+    overflow: hidden;
+    background: var(--color-canvas);
+  }
+  .shot :global(.shot__img) {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 767px) {
+    .shot--crop :global(.shot__img) {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 40% 0;
+    }
+  }
+  .shot figcaption {
+    margin-top: var(--space-3);
+  }
+</style>
