@@ -33,8 +33,8 @@ export const CTA_SECONDARY_LABEL = 'Voir le logiciel';
 export const CTA_NOTE = "30 jours d'essai complet, sans carte bancaire.";
 
 /**
- * Tant que le produit n'a pas confirmé hébergement, double authentification, app mobile, export et
- * lecture seule en cas d'impayé, ces promesses restent invisibles. Passer à true pour les afficher.
+ * Tant que le produit n'a pas confirmé double authentification, app mobile, export et lecture
+ * seule en cas d'impayé, ces promesses restent invisibles. Passer à true pour les afficher.
  */
 export const SHOW_UNVERIFIED_CLAIMS = false;
 
@@ -48,7 +48,6 @@ export const PROOF_POINTS: string[] = [
 /** Preuves non vérifiées : visibles uniquement si SHOW_UNVERIFIED_CLAIMS est vrai. */
 export const UNVERIFIED_PROOF_POINTS: string[] = [
   "Accès depuis l'ordinateur, la tablette et le mobile, tout inclus",
-  'Données hébergées à Paris',
   'Double authentification',
   'Export toujours possible',
   "En cas d'impayé, votre compte passe en lecture seule au lieu d'être bloqué",
@@ -57,8 +56,8 @@ export const ALL_PROOF_POINTS: string[] = SHOW_UNVERIFIED_CLAIMS
   ? [...PROOF_POINTS, ...UNVERIFIED_PROOF_POINTS]
   : PROOF_POINTS;
 
-export const SECURITY_TITLE_UNVERIFIED = 'Vos données sécurisées en France, jamais prises en otage.';
-export const SECURITY_TITLE = SHOW_UNVERIFIED_CLAIMS ? SECURITY_TITLE_UNVERIFIED : 'Vos données restent à vous.';
+/** Titre de la section Données de la landing : factuel et neutre, sans promesse. */
+export const SECURITY_TITLE = 'Vos données patients, au même endroit que votre agenda et votre facturation.';
 
 /** Irritants des logiciels de cabinet, avec la réponse de Medisin. Aucune comparaison de prix générale. */
 export const PAIN_POINTS: { title: string; text: string }[] = [
@@ -200,8 +199,6 @@ export const ROUTES: { path: string; indexed: boolean }[] = [
   { path: '/faq/', indexed: true },
   { path: '/a-propos/', indexed: true },
   { path: '/contact/', indexed: true },
-  { path: '/logiciel-osteopathe-sans-abonnement/', indexed: true },
-  { path: '/logiciel-osteopathe-paiement-unique/', indexed: true },
   { path: '/mentions-legales/', indexed: false },
   { path: '/cgv/', indexed: false },
   { path: '/confidentialite/', indexed: false },

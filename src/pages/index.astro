@@ -18,7 +18,6 @@ import {
   CTA_TRIAL_LABEL,
   CTA_SECONDARY_LABEL,
   CTA_NOTE,
-  SHOW_UNVERIFIED_CLAIMS,
   ALL_PROOF_POINTS,
   SECURITY_TITLE,
   PAIN_POINTS,
@@ -26,34 +25,18 @@ import {
   typo,
 } from '../content/site';
 import { DAY_STEPS, AROUND } from '../content/journee';
-import { FAQ } from '../content/faq';
+import { FAQ_HOME } from '../content/faq';
+import { landingJsonLd } from '../content/schema';
 import dossier from '../assets/captures/dossier-patient.png';
 
 const title = typo(`${BRAND_NAME} — ${HERO_TAGLINE}`);
 const description = typo(HERO_LEAD);
 
-// Étapes de la journée : retire les promesses non vérifiées (hors ligne, export).
-const steps = DAY_STEPS.map((s) => ({
-  ...s,
-  text: s.text.replace(/,\s+et chaque vue s’exporte en CSV, Excel ou PDF/, ''),
-  facts: s.facts.map((f) => f.replace(', disponibles hors ligne', '')),
-}));
-
-// « Autour de la séance » : écarte ce qui suppose un poste installé, le téléphone ou une sauvegarde locale.
-const EXCLUDED_AROUND = ['Sauvegardes', 'Votre téléphone', 'Documents', 'Français et anglais'];
-const around = AROUND.filter((a) => !EXCLUDED_AROUND.includes(a.title));
-
-// FAQ : seules les questions compatibles avec une offre en ligne sont affichées ici.
-// TODO: retirer ce filtre quand src/content/faq.ts sera réécrit pour l'abonnement en ligne.
-const faq = FAQ.filter((f) => /Doctolib|ancien logiciel/.test(f.q));
-
 const proofs = [
-  { title: 'Vos dossiers restent à vous', text: 'Les dossiers de vos patients sont les vôtres : vous en gardez le contrôle.', unverified: false },
-  { title: 'Un navigateur suffit', text: 'Medisin s’ouvre dans un navigateur : rien à installer, vos dossiers vous suivent.', unverified: false },
-  { title: 'Aucun module caché', text: 'Le support et les modules sont inclus, sans supplément.', unverified: false },
-  { title: 'Double authentification', text: 'La double authentification protège l’accès à vos dossiers.', unverified: true },
-  { title: 'Export toujours possible', text: 'Vous pouvez exporter vos données à tout moment.', unverified: true },
-].filter((p) => SHOW_UNVERIFIED_CLAIMS || !p.unverified);
+  { title: 'Vos dossiers restent à vous', text: 'Les dossiers de vos patients sont les vôtres : vous en gardez le contrôle.' },
+  { title: 'Un navigateur suffit', text: 'Medisin s’ouvre dans un navigateur : rien à installer, vos dossiers vous suivent.' },
+  { title: 'Aucun module caché', text: 'Le support et les modules sont inclus, sans supplément.' },
+];
 
 const migrationSteps = [
   'Exportez vos patients (et vos rendez-vous) en CSV depuis votre logiciel actuel.',
@@ -68,6 +51,7 @@ const migrationSteps = [
   path="/"
   ogTitle={typo(HERO_TAGLINE)}
   ogDescription={typo(HERO_LEAD)}
+  schema={landingJsonLd()}
 >
   <!-- 2. Hero -->
   <section class="hero" aria-labelledby="hero-titre">
@@ -123,7 +107,7 @@ const migrationSteps = [
     </div>
     <ol class="steps">
       {
-        steps.map((s, idx) => (
+        DAY_STEPS.map((s, idx) => (
           <li class:list={['step', idx % 2 === 1 && 'step--flip']}>
             <div class="step__text">
               <p class="step__verb">
@@ -152,7 +136,7 @@ const migrationSteps = [
     <div class="section-head">
       <h2 id="autour-titre">Et tout ce qui entoure la séance.</h2>
     </div>
-    <CapabilityList items={around} />
+    <CapabilityList items={AROUND} />
   </Section>
 
   <!-- 6. Vos données (bande 1/2) -->
@@ -211,7 +195,7 @@ const migrationSteps = [
     <div class="section-head">
       <h2 id="faq-titre">Vos questions, sans détour.</h2>
     </div>
-    <Faq items={faq} />
+    <Faq items={FAQ_HOME} />
     <p class="faq-more"><a href="/faq/">Voir la FAQ complète</a></p>
   </Section>
 
