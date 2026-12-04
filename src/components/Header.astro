@@ -163,6 +163,11 @@ const isCurrent = (href: string) => path === href;
     color: var(--color-ink-900);
     border-bottom-color: var(--color-evergreen-500);
   }
+  @media (max-width: 639px) {
+    .site-header__actions :global(.site-header__cta) {
+      display: none;
+    }
+  }
   .site-header__actions {
     display: flex;
     align-items: center;

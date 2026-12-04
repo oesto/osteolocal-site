@@ -3,43 +3,59 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import ProductShot from '../components/ProductShot.astro';
-import Calcul from '../components/Calcul.astro';
 import CapabilityList from '../components/CapabilityList.astro';
 import ProofCard from '../components/ProofCard.astro';
 import PricingCard from '../components/PricingCard.astro';
 import Faq from '../components/Faq.astro';
 import TrialForm from '../components/TrialForm.astro';
-import { BRAND_NAME, PRICE_LABEL, TRIAL_DAYS, typo } from '../content/site';
+import {
+  BRAND_NAME,
+  TRIAL_DAYS,
+  HERO_TAGLINE,
+  HERO_VARIANT,
+  HERO_SUBTITLE,
+  HERO_LEAD,
+  CTA_TRIAL_LABEL,
+  CTA_SECONDARY_LABEL,
+  CTA_NOTE,
+  SHOW_UNVERIFIED_CLAIMS,
+  ALL_PROOF_POINTS,
+  SECURITY_TITLE,
+  PAIN_POINTS,
+  DOCTOLIB_COMPARISON,
+  typo,
+} from '../content/site';
 import { DAY_STEPS, AROUND } from '../content/journee';
 import { FAQ } from '../content/faq';
-import { softwareApplication, faqPage } from '../content/schema';
 import dossier from '../assets/captures/dossier-patient.png';
 
-const title = `${BRAND_NAME} — le logiciel de cabinet pour ostéopathes, payé une fois`;
-const description = typo(
-  `Agenda, dossier patient, séance, facturation et statistiques dans une application installée sur votre ordinateur. Vos données restent chez vous. Essai gratuit de ${TRIAL_DAYS} jours, sans carte bancaire.`,
-);
+const title = typo(`${BRAND_NAME} — ${HERO_TAGLINE}`);
+const description = typo(HERO_LEAD);
+
+// Étapes de la journée : retire les promesses non vérifiées (hors ligne, export).
+const steps = DAY_STEPS.map((s) => ({
+  ...s,
+  text: s.text.replace(/,\s+et chaque vue s’exporte en CSV, Excel ou PDF/, ''),
+  facts: s.facts.map((f) => f.replace(', disponibles hors ligne', '')),
+}));
+
+// « Autour de la séance » : écarte ce qui suppose un poste installé, le téléphone ou une sauvegarde locale.
+const EXCLUDED_AROUND = ['Sauvegardes', 'Votre téléphone', 'Documents', 'Français et anglais'];
+const around = AROUND.filter((a) => !EXCLUDED_AROUND.includes(a.title));
+
+// FAQ : seules les questions compatibles avec une offre en ligne sont affichées ici.
+// TODO: retirer ce filtre quand src/content/faq.ts sera réécrit pour l'abonnement en ligne.
+const faq = FAQ.filter((f) => /Doctolib|ancien logiciel/.test(f.q));
 
 const proofs = [
-  {
-    title: 'Sur votre ordinateur',
-    text: 'Patients, séances, factures et documents sont stockés localement. Le logiciel fonctionne sans connexion.',
-  },
-  {
-    title: 'Sauvegardes sous votre contrôle',
-    text: 'Vous sauvegardez dans le dossier de votre choix et restaurez en quelques clics. Les sauvegardes peuvent être chiffrées (AES-256) : activez-le dans les réglages.',
-  },
-  {
-    title: 'Rien ne part sans vous',
-    text: 'Une facture envoyée par e-mail, un rapport d’erreur que vous acceptez : chaque sortie de donnée correspond à un geste ou à un accord de votre part. Les mots de passe sont gardés dans le trousseau de votre système.',
-  },
-  {
-    title: 'Jamais enfermé dehors',
-    text: `Si votre licence n’est pas renouvelée, ${BRAND_NAME} passe en lecture seule. Vous consultez et exportez toujours tout.`,
-  },
-];
+  { title: 'Vos dossiers restent à vous', text: 'Les dossiers de vos patients sont les vôtres : vous en gardez le contrôle.', unverified: false },
+  { title: 'Un navigateur suffit', text: 'Medisin s’ouvre dans un navigateur : rien à installer, vos dossiers vous suivent.', unverified: false },
+  { title: 'Aucun module caché', text: 'Le support et les modules sont inclus, sans supplément.', unverified: false },
+  { title: 'Double authentification', text: 'La double authentification protège l’accès à vos dossiers.', unverified: true },
+  { title: 'Export toujours possible', text: 'Vous pouvez exporter vos données à tout moment.', unverified: true },
+].filter((p) => SHOW_UNVERIFIED_CLAIMS || !p.unverified);
 
-const steps = [
+const migrationSteps = [
   'Exportez vos patients (et vos rendez-vous) en CSV depuis votre logiciel actuel.',
   `Importez le fichier dans ${BRAND_NAME}.`,
   'Repérez les éventuels doublons et fusionnez-les sans rien perdre, puis commencez votre journée.',
@@ -50,26 +66,21 @@ const steps = [
   title={title}
   description={description}
   path="/"
-  ogTitle="Le logiciel de votre cabinet. Payé une fois."
-  ogDescription={typo(`Tout le cabinet dans une application qui fonctionne sans Internet. Essai gratuit de ${TRIAL_DAYS} jours.`)}
-  schema={[softwareApplication, faqPage]}
+  ogTitle={typo(HERO_TAGLINE)}
+  ogDescription={typo(HERO_LEAD)}
 >
   <!-- 2. Hero -->
   <section class="hero" aria-labelledby="hero-titre">
     <div class="container">
       <div class="hero__text">
-        <h1 id="hero-titre" class="hero__title enter">Le logiciel de votre cabinet. Payé une fois.</h1>
-        <p class="lead hero__lead enter" style="--i:1">
-          Agenda, dossier patient, séance, facturation et statistiques, dans une application installée sur votre ordinateur.
-          Vos données restent chez vous, et le logiciel fonctionne même sans Internet.
-        </p>
+        <h1 id="hero-titre" class="hero__title enter">{typo(HERO_TAGLINE)}</h1>
+        {HERO_VARIANT === 'A' && <p class="hero__subtitle enter" style="--i:1">{typo(HERO_SUBTITLE)}</p>}
+        <p class="lead hero__lead enter" style="--i:1">{typo(HERO_LEAD)}</p>
         <div class="hero__actions enter" style="--i:2">
-          <Button href="/essai/">Essayer {TRIAL_DAYS} jours gratuitement</Button>
-          <Button href="#journee" variant="secondary">Voir le logiciel</Button>
+          <Button href="/essai/">{CTA_TRIAL_LABEL}</Button>
+          <Button href="#journee" variant="secondary">{CTA_SECONDARY_LABEL}</Button>
         </div>
-        <p class="caption enter" style="--i:3">
-          Essai complet de {TRIAL_DAYS} jours, sans carte bancaire et sans compte. Pour Windows et macOS.
-        </p>
+        <p class="caption enter" style="--i:3">{typo(CTA_NOTE)}</p>
       </div>
       <div class="hero__shot enter" style="--i:4">
         <ProductShot
@@ -85,9 +96,21 @@ const steps = [
     </div>
   </section>
 
-  <!-- 3. Le Calcul -->
-  <Section tone="sand" id="calcul-section" class="calcul-section">
-    <Calcul />
+  <!-- 3. Irritants et réponse Medisin -->
+  <Section tone="sand" id="pourquoi" labelledby="irritants-titre">
+    <div class="section-head">
+      <h2 id="irritants-titre">Les irritants des logiciels de cabinet, et notre réponse.</h2>
+    </div>
+    <ul class="pains">
+      {
+        PAIN_POINTS.map((p) => (
+          <li class="pain">
+            <h3>{typo(p.title)}</h3>
+            <p>{typo(p.text)}</p>
+          </li>
+        ))
+      }
+    </ul>
   </Section>
 
   <!-- 4. Une journée au cabinet -->
@@ -100,7 +123,7 @@ const steps = [
     </div>
     <ol class="steps">
       {
-        DAY_STEPS.map((s, idx) => (
+        steps.map((s, idx) => (
           <li class:list={['step', idx % 2 === 1 && 'step--flip']}>
             <div class="step__text">
               <p class="step__verb">
@@ -129,16 +152,15 @@ const steps = [
     <div class="section-head">
       <h2 id="autour-titre">Et tout ce qui entoure la séance.</h2>
     </div>
-    <CapabilityList items={AROUND} />
+    <CapabilityList items={around} />
   </Section>
 
   <!-- 6. Vos données (bande 1/2) -->
   <Section tone="band" id="donnees" labelledby="donnees-titre">
     <div class="grid donnees">
       <div class="donnees__intro">
-        <h2 id="donnees-titre">Vos patients restent dans votre cabinet.</h2>
-        <p class="lead">L’application de bureau garde tout sur votre ordinateur. Rien ne part sans une action de votre part.</p>
-        <Button href="/vos-donnees/" variant="link">Comment nous protégeons vos données</Button>
+        <h2 id="donnees-titre">{typo(SECURITY_TITLE)}</h2>
+        <p class="lead">{BRAND_NAME} s’utilise dans votre navigateur. Les dossiers de vos patients restent les vôtres.</p>
       </div>
       <div class="donnees__cards">
         {proofs.map((p) => <ProofCard title={p.title} onBand>{typo(p.text)}</ProofCard>)}
@@ -150,13 +172,14 @@ const steps = [
   <Section id="tarif" labelledby="tarif-titre">
     <div class="tarif">
       <div class="tarif__head">
-        <h2 id="tarif-titre">{PRICE_LABEL}. Une fois.</h2>
-        <p class="lead">Un prix, toutes les fonctions de base, aucun prélèvement mensuel.</p>
+        <h2 id="tarif-titre">Un tarif affiché, sans démo.</h2>
+        <p class="lead">Mensuel ou annuel, avec {TRIAL_DAYS} jours d’essai gratuit, sans carte bancaire.</p>
       </div>
       <PricingCard />
-      <p class="caption tarif__calc">
-        Pas sûr de l’économie&#8239;? <a href="#calcul">Refaites le calcul avec votre abonnement actuel</a>.
-      </p>
+      <ul class="proofs">
+        {ALL_PROOF_POINTS.map((p) => <li>{typo(p)}</li>)}
+      </ul>
+      <p class="caption tarif__compare">{typo(DOCTOLIB_COMPARISON)}</p>
     </div>
   </Section>
 
@@ -172,7 +195,7 @@ const steps = [
       </div>
       <ol class="migration__steps">
         {
-          steps.map((s, i) => (
+          migrationSteps.map((s, i) => (
             <li>
               <span class="figure migration__n" aria-hidden="true">{i + 1}</span>
               <p>{typo(s)}</p>
@@ -183,30 +206,12 @@ const steps = [
     </div>
   </Section>
 
-  <!-- 9. Pourquoi ce logiciel -->
-  <Section labelledby="pourquoi-titre">
-    <div class="pourquoi">
-      <h2 id="pourquoi-titre">Écrit par un ostéopathe, pour son propre cabinet.</h2>
-      <figure class="pourquoi__quote">
-        <blockquote>
-          <p>
-            « Je voulais baisser les coûts de mon cabinet. Les logiciels existants étaient chers, lourds, et facturés chaque
-            mois. Alors j’ai construit celui dont j’avais besoin&#8239;: complet, rapide, payé une fois. »
-          </p>
-        </blockquote>
-        <figcaption>
-          <a href="/a-propos/">L’histoire de {BRAND_NAME}</a>
-        </figcaption>
-      </figure>
-    </div>
-  </Section>
-
   <!-- 10. FAQ -->
-  <Section tone="alt" id="faq" labelledby="faq-titre">
+  <Section id="faq" labelledby="faq-titre">
     <div class="section-head">
       <h2 id="faq-titre">Vos questions, sans détour.</h2>
     </div>
-    <Faq items={FAQ} />
+    <Faq items={faq} />
     <p class="faq-more"><a href="/faq/">Voir la FAQ complète</a></p>
   </Section>
 
@@ -214,7 +219,7 @@ const steps = [
   <Section tone="band" id="essai" labelledby="cta-titre">
     <div class="cta">
       <h2 id="cta-titre">Essayez-le {TRIAL_DAYS} jours sur votre propre agenda.</h2>
-      <p class="lead">Téléchargez, installez, travaillez. Pas de carte bancaire, pas de compte à créer.</p>
+      <p class="lead">{typo(CTA_NOTE)}</p>
       <TrialForm source="landing-final" onBand />
     </div>
   </Section>
@@ -234,10 +239,10 @@ const steps = [
     max-width: 780px;
   }
   .hero__title {
-    font-size: var(--type-display);
+    font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
     line-height: 1;
     letter-spacing: -0.035em;
-    max-width: 20ch;
+    max-width: 22ch;
   }
   .hero__lead {
     max-width: 58ch;
@@ -259,11 +264,62 @@ const steps = [
   }
   .hero__shot {
     margin-top: var(--space-7);
-    margin-bottom: calc(-1 * var(--space-8));
+    margin-bottom: var(--space-8);
     position: relative;
   }
-  .calcul-section {
-    padding-top: calc(var(--section-y) + var(--space-8));
+  .hero__subtitle {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--type-h3);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--color-evergreen-700);
+  }
+
+  /* Irritants */
+  .pains {
+    list-style: none;
+    display: grid;
+    column-gap: var(--space-8);
+  }
+  @media (min-width: 768px) {
+    .pains {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pain {
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-line-strong);
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  .pain h3 {
+    font-size: var(--type-h4);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  /* Preuves sous la carte de tarif */
+  .proofs {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+  .proofs li {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-xs);
+    background: var(--color-sand-100);
+    color: var(--color-ink-700);
+    font-size: var(--type-caption);
+    font-weight: 500;
+  }
+  .tarif__compare {
+    max-width: 56ch;
   }
 
   /* Journée */
@@ -431,30 +487,6 @@ const steps = [
     .migration__steps {
       grid-column: 8 / -1;
     }
-  }
-
-  /* Pourquoi */
-  .pourquoi {
-    display: grid;
-    gap: var(--space-7);
-  }
-  .pourquoi__quote {
-    margin: 0;
-    max-width: 780px;
-    display: grid;
-    gap: var(--space-4);
-  }
-  .pourquoi__quote blockquote {
-    margin: 0;
-  }
-  .pourquoi__quote blockquote p {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: var(--type-h3);
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    color: var(--color-ink-900);
-    max-width: none;
   }
 
   .faq-more {
